@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCraft Academy — Panel Docente</title>
+    <style>
+        :root {
+            --bg:#0f0f1a; --card:#1a1a2e; --border:#2a2a4a;
+            --blue:#007acc; --green:#4ec9b0; --orange:#ffb300;
+            --red:#ef5350; --text:#e0e0e0; --muted:#666;
+        }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+        /* HEADER */
+        header { background:#111125; border-bottom:2px solid var(--blue); padding:12px 24px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
+        .logo h1 { font-size:16px; color:#fff; }
+        .logo p  { font-size:11px; color:var(--muted); }
+        .hdr-right { display:flex; gap:10px; align-items:center; }
+        .btn { border:none; padding:8px 16px; border-radius:5px; cursor:pointer; font-weight:700; font-size:12px; }
+        .btn-blue  { background:var(--blue); color:#fff; }
+        .btn-green { background:#2e7d32; color:#fff; }
+        .btn-gray  { background:#2a2a2a; color:#aaa; border:1px solid #444; }
+
+        /* LOGIN DOCENTE */
+        .login-wrap { display:flex; justify-content:center; align-items:center; min-height:80vh; padding:20px; }
+        .login-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:36px 40px; width:100%; max-width:380px; }
+        .login-card h2 { color:#fff; margin-bottom:6px; }
+        .login-card p  { color:var(--muted); font-size:13px; margin-bottom:24px; }
+        input { width:100%; padding:11px 14px; background:#111125; border:1px solid var(--border); border-radius:7px; color:#fff; font-size:14px; font-family:inherit; margin-bottom:14px; }
+        input:focus { outline:none; border-color:var(--blue); }
+
+        /* STATS */
+        .stats-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; padding:20px 24px; }
+        .stat-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px 20px; }
+        .stat-card .num  { font-size:28px; font-weight:900; color:var(--blue); }
+        .stat-card .lbl  { font-size:12px; color:var(--muted); margin-top:2px; }
+
+        /* FILTROS */
+        .filtros { padding:0 24px 16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+        .filtros select, .filtros input { width:auto; margin:0; padding:8px 12px; font-size:13px; }
+        .filtros label { font-size:12px; color:var(--muted); }
+
+        /* TABLA ESTUDIANTES */
+        .tabla-wrap { padding:0 24px 30px; overflow-x:auto; }
+        table { width:100%; border-collapse:collapse; font-size:13px; }
+        th { background:#111125; color:var(--green); text-align:left; padding:10px 14px; font-size:11px; text-transform:uppercase; letter-spacing:.5px; border-bottom:2px solid var(--border); }
+        td { padding:10px 14px; border-bottom:1px solid #1e1e35; vertical-align:middle; }
+        tr:hover td { background:#1e1e35; }
+        .badge-grupo { background:#1a2a3a; color:var(--blue); border:1px solid #1e4a7a; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; }
+        .codigo-cell { font-family:'Consolas',monospace; color:var(--orange); font-size:13px; font-weight:700; letter-spacing:1px; }
+        .dot-sesion { display:inline-block; width:10px; height:10px; border-radius:50%; margin:0 2px; }
+        .dot-ok   { background:var(--green); }
+        .dot-pend { background:#333; border:1px solid #555; }
+
+        /* MODAL VER CÓDIGO */
+        .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:200; display:none; justify-content:center; align-items:center; }
+        .modal-bg.open { display:flex; }
+        .modal { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:32px 36px; width:100%; max-width:420px; text-align:center; position:relative; }
+        .modal h3 { color:#fff; margin-bottom:6px; }
+        .modal .nombre { color:var(--muted); font-size:13px; margin-bottom:20px; }
+        .modal .codigo-grande { font-size:32px; font-weight:900; color:var(--green); font-family:'Consolas',monospace; letter-spacing:3px; background:#0a1a0a; padding:16px; border-radius:8px; border:2px solid var(--green); }
+        .modal .cerrar { position:absolute; top:12px; right:16px; background:none; border:none; color:var(--muted); cursor:pointer; font-size:18px; }
+
+        /* MODAL CALIFICAR */
+        .cal-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+        .cal-btn { background:#111125; border:1px solid var(--border); color:#aaa; padding:8px; border-radius:5px; cursor:pointer; font-size:13px; font-weight:700; transition:.15s; }
+        .cal-btn:hover, .cal-btn.sel { background:var(--blue); color:#fff; border-color:var(--blue); }
+        .cal-comentario { width:100%; padding:10px; background:#111125; border:1px solid var(--border); border-radius:6px; color:#fff; font-family:inherit; font-size:13px; resize:vertical; min-height:80px; margin-bottom:12px; }
+
+        /* PREVIEW HTML */
+        .preview-frame { width:100%; height:300px; border:1px solid var(--border); border-radius:6px; background:#fff; margin:12px 0; }
+        .codigo-fuente { width:100%; height:300px; background:#111; border:1px solid var(--border); border-radius:6px; padding:12px; margin:12px 0; font-family:"Consolas",monospace; font-size:12px; color:#d4d4d4; overflow:auto; white-space:pre; display:none; }
+        .toggle-btns { display:flex; gap:6px; margin-bottom:4px; }
+        .toggle-btn { background:#1a1a2e; border:1px solid var(--border); color:#aaa; padding:5px 14px; border-radius:4px; cursor:pointer; font-size:12px; }
+        .toggle-btn.active { background:var(--blue); color:#fff; border-color:var(--blue); }
+
+        .empty { text-align:center; color:var(--muted); padding:40px; font-size:14px; }
+        .btn-eliminar { background:#2a0a0a; color:#ef5350; border:1px solid #7d2e2e; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:13px; transition:.15s; }
+        .btn-eliminar:hover { background:#3a1a1a; }
+        .spinner { display:inline-block; width:18px; height:18px; border:2px solid #fff3; border-top-color:#fff; border-radius:50%; animation:spin .6s linear infinite; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN DOCENTE -->
+<div id="login-docente" style="min-height:100vh; display:flex; flex-direction:column;">
+    <header>
+        <div class="logo"><h1>💻 WebCraft Academy</h1><p>Panel Docente</p></div>
+    </header>
+    <div class="login-wrap">
+        <div class="login-card">
+            <h2>🔐 Acceso Docente</h2>
+            <p>Ingresa la contraseña del panel de administración</p>
+            <input type="password" id="pass-input" placeholder="Contraseña" onkeydown="if(event.key==='Enter')loginDocente()">
+            <button class="btn btn-blue" style="width:100%;padding:12px;" onclick="loginDocente()">Entrar al panel</button>
+            <p id="pass-err" style="color:var(--red);font-size:12px;margin-top:10px;display:none;">❌ Contraseña incorrecta</p>
+        </div>
+    </div>
+</div>
+
+<!-- PANEL PRINCIPAL -->
+<div id="panel-principal" style="display:none;">
+    <header>
+        <div class="logo"><h1>💻 WebCraft Academy — Panel Docente</h1><p>I.E. San Francisco de Asís</p></div>
+        <div class="hdr-right">
+            <button class="btn btn-green" onclick="exportarCSV()">⬇ Exportar Excel</button>
+            <button class="btn btn-gray"  onclick="cargarEstudiantes()">🔄 Actualizar</button>
+            <button class="btn btn-gray"  onclick="cerrarSesion()">Salir</button>
+        </div>
+    </header>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+        <div class="stat-card"><div class="num" id="st-total">—</div><div class="lbl">Estudiantes registrados</div></div>
+        <div class="stat-card"><div class="num" id="st-activos">—</div><div class="lbl">Activos hoy</div></div>
+        <div class="stat-card"><div class="num" id="st-sesiones">—</div><div class="lbl">Sesiones completadas</div></div>
+        <div class="stat-card"><div class="num" id="st-promedio">—</div><div class="lbl">Promedio XP</div></div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros">
+        <label>Grupo:</label>
+        <select id="filtro-grupo" onchange="filtrar()">
+            <option value="">Todos</option>
+            <option value="9A">9° A</option>
+            <option value="9B">9° B</option>
+            <option value="10A">10° A</option>
+            <option value="10B">10° B</option>
+            <option value="11A">11° A</option>
+            <option value="11B">11° B</option>
+        </select>
+        <input id="filtro-buscar" type="text" placeholder="🔍 Buscar nombre o código..." oninput="filtrar()" style="width:240px;">
+    </div>
+
+    <!-- TABLA -->
+    <div class="tabla-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Grupo</th>
+                    <th>Progreso (S1–S10)</th>
+                    <th>XP total</th>
+                    <th>Último acceso</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-body">
+                <tr><td colspan="7" class="empty"><span class="spinner"></span> Cargando...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- MODAL: VER CÓDIGO -->
+<div class="modal-bg" id="modal-codigo">
+    <div class="modal">
+        <button class="cerrar" onclick="cerrarModal('modal-codigo')">✕</button>
+        <h3>Código de acceso</h3>
+        <p class="nombre" id="mc-nombre"></p>
+        <div class="codigo-grande" id="mc-codigo"></div>
+        <p style="font-size:12px;color:var(--muted);margin-top:14px;">Muéstrale esto al estudiante si olvidó su código</p>
+    </div>
+</div>
+
+<!-- MODAL: CONFIRMAR ELIMINACIÓN -->
+<div class="modal-bg" id="modal-eliminar">
+    <div class="modal" style="max-width:400px; text-align:center;">
+        <button class="cerrar" onclick="cerrarModal('modal-eliminar')">✕</button>
+        <div style="font-size:40px;margin-bottom:12px;">🗑️</div>
+        <h3 style="color:#ef5350;">Eliminar estudiante</h3>
+        <p class="nombre" id="me-nombre" style="margin:10px 0 20px;"></p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">
+            Esta acción eliminará al estudiante y <strong>todo su progreso</strong> de forma permanente. No se puede deshacer.
+        </p>
+        <div style="display:flex;gap:10px;">
+            <button class="btn btn-gray" style="flex:1;padding:12px;" onclick="cerrarModal('modal-eliminar')">Cancelar</button>
+            <button class="btn" id="btn-confirmar-eliminar" style="flex:1;padding:12px;background:#c62828;color:#fff;" onclick="eliminarEstudiante()">Sí, eliminar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: VER TRABAJO Y CALIFICAR -->
+<div class="modal-bg" id="modal-trabajo">
+    <div class="modal" style="max-width:680px; text-align:left;">
+        <button class="cerrar" onclick="cerrarModal('modal-trabajo')">✕</button>
+        <h3 id="mt-titulo">Trabajo del estudiante</h3>
+        <p class="nombre" id="mt-sub"></p>
+
+        <div id="mt-sesiones-tabs" style="display:flex; gap:6px; flex-wrap:wrap; margin:14px 0;"></div>
+
+        <div class="toggle-btns">
+            <button class="toggle-btn active" id="btn-preview" onclick="toggleVista('preview')">👁️ Vista previa</button>
+            <button class="toggle-btn" id="btn-codigo" onclick="toggleVista('codigo')">💻 Ver código</button>
+        </div>
+        <iframe class="preview-frame" id="mt-preview"></iframe>
+        <pre class="codigo-fuente" id="mt-codigo-fuente"></pre>
+
+        <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">Calificación (0.0 – 5.0):</p>
+        <div class="cal-grid" id="cal-grid"></div>
+        <textarea class="cal-comentario" id="cal-comentario" placeholder="Comentario para el estudiante (opcional)..."></textarea>
+        <button class="btn btn-green" style="width:100%;" onclick="guardarCalificacion()">💾 Guardar calificación</button>
+        <p id="cal-msg" style="font-size:12px;color:var(--green);margin-top:8px;display:none;"></p>
+    </div>
+</div>
+
+<script>
+const SUPA_URL = "https://zwhqdwpxxgztqghhapyj.supabase.co";
+const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3aHFkd3B4eGd6dHFnaGhhcHlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NzQ0NjgsImV4cCI6MjA5NjI1MDQ2OH0.-bTVDIoo2jFppT5lL_R5QgFNMqUR1HeugROl-vwGYpc";
+const PASS_DOCENTE = "iesfa2025";  // ← cambia esta contraseña
+
+const hdrs = {
+    "Content-Type":"application/json",
+    "apikey": SUPA_KEY,
+    "Authorization": "Bearer " + SUPA_KEY,
+    "Prefer": "return=representation"
+};
+
+var todosEstudiantes = [];
+var progresoMap = {};
+var sesionActivaModal = null;
+var estudianteActivoModal = null;
+var calSeleccionada = null;
+
+// ── LOGIN DOCENTE ────────────────────────────────────────────────────────
+function loginDocente() {
+    var pass = document.getElementById("pass-input").value;
+    if (pass === PASS_DOCENTE) {
+        document.getElementById("login-docente").style.display = "none";
+        document.getElementById("panel-principal").style.display = "block";
+        cargarEstudiantes();
+    } else {
+        document.getElementById("pass-err").style.display = "block";
+    }
+}
+function cerrarSesion() {
+    document.getElementById("panel-principal").style.display = "none";
+    document.getElementById("login-docente").style.display = "flex";
+    document.getElementById("pass-input").value = "";
+}
+
+// ── CARGAR DATOS ─────────────────────────────────────────────────────────
+async function cargarEstudiantes() {
+    document.getElementById("tabla-body").innerHTML =
+        "<tr><td colspan='7' class='empty'><span class='spinner'></span> Cargando...</td></tr>";
+
+    var resEst = await fetch(SUPA_URL + "/rest/v1/estudiantes?select=*&order=grupo.asc,nombre.asc", { headers: hdrs });
+    todosEstudiantes = await resEst.json();
+
+    var resProg = await fetch(SUPA_URL + "/rest/v1/progreso?select=*", { headers: hdrs });
+    var todoProg = await resProg.json();
+
+    progresoMap = {};
+    todoProg.forEach(function(p) {
+        if (!progresoMap[p.estudiante_id]) progresoMap[p.estudiante_id] = {};
+        progresoMap[p.estudiante_id][p.sesion_num] = p;
+    });
+
+    actualizarStats();
+    filtrar();
+}
+
+function actualizarStats() {
+    var hoy = new Date().toDateString();
+    var activos = todosEstudiantes.filter(function(e) {
+        return new Date(e.ultimo_acceso).toDateString() === hoy;
+    }).length;
+
+    var totalSesiones = Object.values(progresoMap).reduce(function(acc, prog) {
+        return acc + Object.values(prog).filter(function(p){ return p.completada; }).length;
+    }, 0);
+
+    var totalXP = Object.values(progresoMap).reduce(function(acc, prog) {
+        return acc + Object.values(prog).reduce(function(a,p){ return a+(p.xp||0); },0);
+    }, 0);
+
+    document.getElementById("st-total").innerText    = todosEstudiantes.length;
+    document.getElementById("st-activos").innerText  = activos;
+    document.getElementById("st-sesiones").innerText = totalSesiones;
+    document.getElementById("st-promedio").innerText = todosEstudiantes.length
+        ? Math.round(totalXP / todosEstudiantes.length) + " XP"
+        : "— XP";
+}
+
+function filtrar() {
+    var grupo   = document.getElementById("filtro-grupo").value;
+    var buscar  = document.getElementById("filtro-buscar").value.toLowerCase();
+    var filtrados = todosEstudiantes.filter(function(e) {
+        var matchGrupo  = !grupo  || e.grupo === grupo;
+        var matchBuscar = !buscar || e.nombre.toLowerCase().includes(buscar) || e.codigo.toLowerCase().includes(buscar);
+        return matchGrupo && matchBuscar;
+    });
+    renderTabla(filtrados);
+}
+
+function renderTabla(estudiantes) {
+    var tbody = document.getElementById("tabla-body");
+    if (!estudiantes.length) {
+        tbody.innerHTML = "<tr><td colspan='7' class='empty'>No hay estudiantes con esos filtros</td></tr>";
+        return;
+    }
+
+    tbody.innerHTML = estudiantes.map(function(e) {
+        var prog = progresoMap[e.id] || {};
+        var dots = "";
+        for (var s = 1; s <= 10; s++) {
+            var ok = prog[s] && prog[s].completada;
+            dots += "<span class='dot-sesion " + (ok ? "dot-ok" : "dot-pend") + "' title='S" + s + (ok ? " ✓" : " pendiente") + "'></span>";
+        }
+        var xpTotal = Object.values(prog).reduce(function(a,p){ return a+(p.xp||0); }, 0);
+        var fecha = e.ultimo_acceso
+            ? new Date(e.ultimo_acceso).toLocaleDateString("es-CO", {day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})
+            : "—";
+
+        return "<tr>" +
+            "<td><span class='codigo-cell'>" + e.codigo + "</span></td>" +
+            "<td>" + e.nombre + "</td>" +
+            "<td><span class='badge-grupo'>" + e.grupo + "</span></td>" +
+            "<td>" + dots + "</td>" +
+            "<td><strong style='color:var(--orange)'>" + xpTotal + " XP</strong></td>" +
+            "<td style='color:var(--muted);font-size:12px;'>" + fecha + "</td>" +
+            "<td style='display:flex;gap:6px;'>" +
+                "<button class='btn btn-gray' onclick='verCodigo(\"" + e.id + "\")'> Código</button>" +
+                "<button class='btn btn-blue' onclick='verTrabajo(\"" + e.id + "\")'>Ver trabajo</button>" +
+                    "<button class='btn btn-eliminar' onclick='confirmarEliminar(\"" + e.id + "\", \"" + e.nombre + "\")'>🗑️</button>" +
+            "</td>" +
+        "</tr>";
+    }).join("");
+}
+
+// ── MODAL CÓDIGO ──────────────────────────────────────────────────────────
+function verCodigo(id) {
+    var est = todosEstudiantes.find(function(e){ return e.id === id; });
+    if (!est) return;
+    document.getElementById("mc-nombre").innerText = est.nombre + " · " + est.grupo;
+    document.getElementById("mc-codigo").innerText = est.codigo;
+    document.getElementById("modal-codigo").classList.add("open");
+}
+
+// ── MODAL TRABAJO ─────────────────────────────────────────────────────────
+function verTrabajo(id) {
+    var est = todosEstudiantes.find(function(e){ return e.id === id; });
+    if (!est) return;
+    estudianteActivoModal = est;
+    sesionActivaModal = null;
+    calSeleccionada = null;
+
+    document.getElementById("mt-titulo").innerText = est.nombre;
+    document.getElementById("mt-sub").innerText    = est.grupo + " · " + est.codigo;
+    document.getElementById("cal-msg").style.display = "none";
+    document.getElementById("cal-comentario").value  = "";
+    document.getElementById("mt-preview").srcdoc     = "<p style='color:#aaa;padding:20px;font-family:sans-serif'>Selecciona una sesión para ver el trabajo</p>";
+    document.getElementById("mt-codigo-fuente").textContent = "Selecciona una sesión para ver el código.";
+    toggleVista("preview");
+
+    // Tabs de sesiones
+    var prog  = progresoMap[id] || {};
+    var tabs  = document.getElementById("mt-sesiones-tabs");
+    tabs.innerHTML = "";
+    for (var s = 1; s <= 10; s++) {
+        var p    = prog[s];
+        var ok   = p && p.completada;
+        var btn  = document.createElement("button");
+        btn.className = "btn " + (ok ? "btn-green" : "btn-gray");
+        btn.innerText = "S" + s + (ok ? " ✓" : "");
+        if (!ok) btn.style.opacity = "0.5";
+        btn.setAttribute("data-sesion", s);
+        btn.onclick = (function(num){ return function(){ cargarSesionModal(num); }; })(s);
+        tabs.appendChild(btn);
+    }
+
+    // Cal grid
+    var calGrid = document.getElementById("cal-grid");
+    calGrid.innerHTML = "";
+    var notas = ["1.0","1.5","2.0","2.5","3.0","3.5","4.0","4.5","5.0"];
+    notas.forEach(function(n) {
+        var b = document.createElement("button");
+        b.className = "cal-btn";
+        b.innerText = n;
+        b.onclick = function() {
+            calSeleccionada = n;
+            document.querySelectorAll(".cal-btn").forEach(function(x){ x.classList.remove("sel"); });
+            b.classList.add("sel");
+        };
+        calGrid.appendChild(b);
+    });
+
+    document.getElementById("modal-trabajo").classList.add("open");
+}
+
+function toggleVista(tipo) {
+    var preview = document.getElementById("mt-preview");
+    var codigo  = document.getElementById("mt-codigo-fuente");
+    var btnP    = document.getElementById("btn-preview");
+    var btnC    = document.getElementById("btn-codigo");
+    if (tipo === "preview") {
+        preview.style.display = "block"; codigo.style.display = "none";
+        btnP.classList.add("active"); btnC.classList.remove("active");
+    } else {
+        preview.style.display = "none"; codigo.style.display = "block";
+        btnP.classList.remove("active"); btnC.classList.add("active");
+    }
+}
+
+function cargarSesionModal(num) {
+    sesionActivaModal = num;
+    var prog = progresoMap[estudianteActivoModal.id] || {};
+    var p    = prog[num];
+
+    // Resaltar tab activo
+    document.querySelectorAll("#mt-sesiones-tabs button").forEach(function(b) {
+        b.style.outline = b.getAttribute("data-sesion") == num ? "2px solid var(--orange)" : "none";
+    });
+
+    if (p && p.codigo_html) {
+        document.getElementById("mt-preview").srcdoc = p.codigo_html;
+        document.getElementById("mt-codigo-fuente").textContent = p.codigo_html;
+        toggleVista("preview");
+    } else {
+        document.getElementById("mt-preview").srcdoc = "<p style='color:#aaa;padding:20px;font-family:sans-serif'>Esta sesión no tiene código guardado aún.</p>";
+    }
+
+    // Precargar nota y comentario existentes
+    if (p && p.calificacion) {
+        calSeleccionada = String(p.calificacion);
+        document.querySelectorAll(".cal-btn").forEach(function(b) {
+            b.classList.toggle("sel", b.innerText === parseFloat(p.calificacion).toFixed(1));
+        });
+    }
+    if (p && p.comentario_docente) {
+        document.getElementById("cal-comentario").value = p.comentario_docente;
+    } else {
+        document.getElementById("cal-comentario").value = "";
+    }
+}
+
+async function guardarCalificacion() {
+    if (!sesionActivaModal) { alert("Selecciona una sesión primero."); return; }
+    if (!calSeleccionada)   { alert("Selecciona una calificación."); return; }
+
+    var prog    = progresoMap[estudianteActivoModal.id] || {};
+    var p       = prog[sesionActivaModal];
+    var comment = document.getElementById("cal-comentario").value.trim();
+
+    if (p) {
+        await fetch(SUPA_URL + "/rest/v1/progreso?id=eq." + p.id, {
+            method: "PATCH",
+            headers: hdrs,
+            body: JSON.stringify({ calificacion: parseFloat(calSeleccionada), comentario_docente: comment })
+        });
+    } else {
+        await fetch(SUPA_URL + "/rest/v1/progreso", {
+            method: "POST",
+            headers: hdrs,
+            body: JSON.stringify({
+                estudiante_id: estudianteActivoModal.id,
+                sesion_num: sesionActivaModal,
+                calificacion: parseFloat(calSeleccionada),
+                comentario_docente: comment
+            })
+        });
+    }
+
+    var msg = document.getElementById("cal-msg");
+    msg.innerText = "✅ Calificación guardada: " + calSeleccionada;
+    msg.style.display = "block";
+    await cargarEstudiantes();
+}
+
+// ── EXPORTAR CSV ──────────────────────────────────────────────────────────
+function exportarCSV() {
+    var rows = [["Código","Nombre","Grupo","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","XP Total"]];
+    todosEstudiantes.forEach(function(e) {
+        var prog = progresoMap[e.id] || {};
+        var row  = [e.codigo, e.nombre, e.grupo];
+        var xp   = 0;
+        for (var s = 1; s <= 10; s++) {
+            var p = prog[s];
+            row.push(p ? (p.calificacion || (p.completada ? "Completada" : "—")) : "—");
+            xp += p ? (p.xp || 0) : 0;
+        }
+        row.push(xp);
+        rows.push(row);
+    });
+
+    var csv = rows.map(function(r){ return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(","); }).join("\n");
+    var blob = new Blob(["\uFEFF" + csv], { type:"text/csv;charset=utf-8;" });
+    var a    = document.createElement("a");
+    a.href   = URL.createObjectURL(blob);
+    a.download = "webcraft_notas_" + new Date().toISOString().slice(0,10) + ".csv";
+    a.click();
+}
+
+// ── ELIMINAR ESTUDIANTE ──────────────────────────────────────────────────
+var estudianteAEliminar = null;
+
+function confirmarEliminar(id, nombre) {
+    estudianteAEliminar = id;
+    document.getElementById("me-nombre").innerText = nombre;
+    document.getElementById("modal-eliminar").classList.add("open");
+}
+
+async function eliminarEstudiante() {
+    if (!estudianteAEliminar) return;
+    var btn = document.getElementById("btn-confirmar-eliminar");
+    btn.disabled = true;
+    btn.innerText = "Eliminando...";
+
+    try {
+        // Eliminar progreso primero (FK cascade lo hace, pero por si acaso)
+        await fetch(SUPA_URL + "/rest/v1/progreso?estudiante_id=eq." + estudianteAEliminar, {
+            method: "DELETE", headers: hdrs
+        });
+        // Eliminar estudiante
+        await fetch(SUPA_URL + "/rest/v1/estudiantes?id=eq." + estudianteAEliminar, {
+            method: "DELETE", headers: hdrs
+        });
+
+        cerrarModal("modal-eliminar");
+        estudianteAEliminar = null;
+        btn.disabled = false;
+        btn.innerText = "Sí, eliminar";
+        await cargarEstudiantes();
+    } catch(err) {
+        btn.disabled = false;
+        btn.innerText = "Sí, eliminar";
+        alert("❌ Error al eliminar. Intenta de nuevo.");
+    }
+}
+
+function cerrarModal(id) { document.getElementById(id).classList.remove("open"); }
+
+// Cerrar modal al hacer clic fuera
+document.querySelectorAll(".modal-bg").forEach(function(bg) {
+    bg.addEventListener("click", function(e) {
+        if (e.target === bg) bg.classList.remove("open");
+    });
+});
+
+document.getElementById("pass-input").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") loginDocente();
+});
+</script>
+</body>
+</html>

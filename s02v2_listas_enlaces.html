@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiMxZTFlMWUiLz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNiIgcng9IjAiIGZpbGw9IiMwMDdhY2MiIHk9IjAiLz4KICA8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI2NCIgcng9IjAiIGZpbGw9IiMwMDdhY2MiIHg9IjAiLz4KICA8dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMzYiIAogICAgICAgIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNGVjOWIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4mbHQ7LyZndDs8L3RleHQ+Cjwvc3ZnPg==" type="image/svg+xml">
+    <title>IESFA WebCraft Academy — Sesión 2: Listas y Enlaces</title>
+    <style>
+        :root { --bg:#1e1e1e; --panel:#252526; --header:#2d2d2d; --blue:#007acc; --green:#4ec9b0; --orange:#ffb300; --pink:#f48fb1; --tag:#569cd6; --attr:#9cdcfe; --str:#ce9178; --text:#d4d4d4; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',sans-serif; display:flex; flex-direction:column; height:100vh; background:var(--bg); color:var(--text); overflow:hidden; }
+        header { background:var(--header); padding:10px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111; flex-wrap:wrap; gap:8px; }
+        .hdr-left h2 { font-size:14px; color:#fff; }
+        .hdr-left span { font-size:11px; color:#777; }
+        .hdr-right { display:flex; align-items:center; gap:8px; }
+        .btn { border:none; padding:7px 13px; cursor:pointer; border-radius:4px; font-weight:bold; font-size:12px; }
+        .btn-usb { background:var(--blue); color:#fff; }
+        .btn-save { background:#2e7d32; color:#fff; }
+        #status-msg { font-size:12px; font-weight:bold; color:var(--orange); }
+        .workspace { display:flex; flex:1; overflow:hidden; }
+        .panel { display:flex; flex-direction:column; border-right:1px solid #333; overflow:hidden; }
+        .panel-left { width:430px; min-width:300px; }
+        .panel-mid,.panel-right { flex:1; }
+        .panel-title { background:var(--panel); padding:7px 14px; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:#666; border-bottom:1px solid #333; }
+        .tabs-nav { display:flex; background:var(--header); border-bottom:1px solid #333; }
+        .tab-btn { flex:1; background:none; border:none; color:#666; padding:9px 4px; cursor:pointer; font-size:11px; font-weight:bold; border-bottom:2px solid transparent; }
+        .tab-btn.active { color:#fff; border-bottom-color:var(--blue); background:var(--panel); }
+        .tab-content { padding:16px; overflow-y:auto; flex:1; background:var(--panel); font-size:13px; line-height:1.65; display:none; }
+        .tab-content.active { display:block; }
+        h3 { color:#fff; font-size:14px; margin-bottom:10px; padding-left:8px; border-left:3px solid var(--blue); }
+        h4 { color:var(--orange); font-size:11px; margin:14px 0 6px; text-transform:uppercase; letter-spacing:.6px; }
+        p { color:#bbb; margin-bottom:10px; }
+        code { background:#111; padding:2px 5px; border-radius:3px; color:var(--pink); font-family:'Consolas',monospace; font-size:12px; }
+        pre { background:#111; padding:10px 12px; border-radius:6px; margin:8px 0 12px; overflow-x:auto; font-size:12px; line-height:1.7; border-left:3px solid #333; }
+        .tag-c{color:var(--tag);} .attr-c{color:var(--attr);} .str-c{color:var(--str);} .cmt{color:#6a9955;font-style:italic;}
+        .concept-box { background:#1e2a1e; border-radius:6px; padding:12px 14px; margin-bottom:12px; border:1px solid #2a4a2a; }
+        .concept-label { font-size:10px; text-transform:uppercase; color:var(--green); letter-spacing:1px; margin-bottom:6px; font-weight:bold; }
+        .tip { background:#1a2535; border:1px solid #1e4a7a; border-radius:5px; padding:9px 12px; margin:10px 0; font-size:12px; color:#7ec8e3; }
+        .tip::before { content:"💡 "; }
+        .warn { background:#2a1e10; border:1px solid #7a4a1a; border-radius:5px; padding:9px 12px; margin:10px 0; font-size:12px; color:#f0a060; }
+        .warn::before { content:"⚠️ "; }
+        .step-card { background:#2a2a2a; padding:11px 13px; border-radius:5px; margin-bottom:8px; border-left:3px solid var(--green); }
+        .step-card strong { color:var(--orange); display:block; margin-bottom:4px; font-size:12px; }
+        .step-card p { margin:0; color:#ccc; }
+        .sim-wrap { background:#1a1a1a; border-radius:8px; padding:14px; margin:10px 0; border:1px solid #333; }
+        .sim-preview { background:#fff; border-radius:6px; padding:14px; margin-top:10px; color:#222; font-size:13px; line-height:1.8; }
+        .sim-preview ul,.sim-preview ol { padding-left:22px; }
+        .sim-preview a { color:#007acc; }
+        .editor-container { flex:1; display:flex; overflow:hidden; background:var(--bg); }
+        .line-numbers { width:38px; padding:14px 6px 14px 0; text-align:right; color:#444; font-family:'Consolas',monospace; font-size:13px; line-height:1.55; user-select:none; border-right:1px solid #2a2a2a; flex-shrink:0; overflow:hidden; }
+        .editor-area { flex:1; position:relative; overflow:hidden; }
+        textarea.code-input { position:absolute; top:0; left:0; width:100%; height:100%; background:transparent; border:none; outline:none; resize:none; color:transparent; caret-color:#fff; font-family:'Consolas',monospace; font-size:13px; line-height:1.55; padding:14px 10px; white-space:pre; overflow:auto; z-index:2; tab-size:4; }
+        div.code-highlight { position:absolute; top:0; left:0; width:100%; height:100%; font-family:'Consolas',monospace; font-size:13px; line-height:1.55; padding:14px 10px; white-space:pre; pointer-events:none; z-index:1; overflow:hidden; color:#d4d4d4; }
+        iframe { flex:1; background:white; border:none; }
+        .progress-bar-wrap { height:3px; background:#333; }
+        .progress-bar { height:3px; background:linear-gradient(90deg,var(--blue),var(--green)); width:0%; transition:width .4s; }
+        .sesion-num { font-size:10px; background:var(--blue); color:#fff; padding:2px 8px; border-radius:10px; }
+    
+        /* BARRA DE NAVEGACIÓN ENTRE SESIONES */
+        .nav-sesiones { background:var(--header); border-top:2px solid #111; padding:8px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-shrink:0; }
+        .nav-btn { border:none; padding:6px 14px; cursor:pointer; border-radius:4px; font-weight:bold; font-size:12px; text-decoration:none; display:inline-flex; align-items:center; gap:5px; transition:.15s; }
+        .nav-btn-prev { background:#2a2a2a; color:#aaa; border:1px solid #444; }
+        .nav-btn-prev:hover { background:#333; color:#fff; }
+        .nav-btn-home { background:#1a2a3a; color:var(--blue); border:1px solid #1e4a7a; }
+        .nav-btn-home:hover { background:#1e3a5a; }
+        .nav-btn-next { background:var(--blue); color:#fff; }
+        .nav-btn-next:hover { background:#005fa3; }
+        .nav-btn-disabled { opacity:.3; cursor:not-allowed; pointer-events:none; }
+        /* ── MODO ONLINE ── */
+        .banner-online {
+            background: linear-gradient(90deg, #0a1a0a, #1a2a1a);
+            border-bottom: 1px solid #2e5e2e;
+            padding: 6px 20px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+        .banner-online.visible { display: flex; }
+        .banner-online .est-info { color: #4ec9b0; font-weight: bold; }
+        .banner-online .est-codigo { color: #666; font-size: 11px; margin-left: 8px; font-family: monospace; }
+        .btn-sync { background: #1a3a1a; color: #4ec9b0; border: 1px solid #2e5e2e;
+                    padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 11px;
+                    font-weight: bold; display: flex; align-items: center; gap: 5px; }
+        .btn-sync:hover { background: #2a4a2a; }
+        .btn-sync.syncing { opacity: .6; pointer-events: none; }
+        .sync-ok { color: #4ec9b0; font-size: 11px; display: none; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="hdr-left">
+        <h2>📋 Sesión 2 — Listas y Enlaces HTML &nbsp;<span class="sesion-num">2 / 10</span></h2>
+        <span>WebCraft Academy · I.E. San Francisco de Asís · Docente: Omar Rodríguez</span>
+    </div>
+    <div class="hdr-right">
+        <span id="status-msg">⚠️ Vincula tu USB</span>
+        <button id="btn-usb" class="btn btn-usb" onclick="conectarUSB()">📁 Vincular USB</button>
+        <button class="btn btn-save" onclick="guardarProgresoLocal()">💾 Validar y Guardar</button>
+    </div>
+</header>
+<div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+
+<div class="workspace">
+<div class="panel panel-left">
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="cambiarTab(1)">📖 Teoría</button>
+        <button class="tab-btn" onclick="cambiarTab(2)">🔬 Simulador</button>
+        <button class="tab-btn" onclick="cambiarTab(3)">⚔️ Reto</button>
+    </div>
+
+    <!-- TAB 1: TEORÍA -->
+    <div id="tc1" class="tab-content active">
+        <h3>Listas y enlaces — la web que conecta y organiza</h3>
+        <p>Hasta ahora pusiste títulos y párrafos. Hoy aprenderás a <strong>organizar información en listas</strong> y a <strong>conectar páginas con hipervínculos</strong>. Son las dos herramientas más usadas en cualquier sitio web.</p>
+
+        <h4>1. Lista desordenada — viñetas</h4>
+        <p>Usa <code>&lt;ul&gt;</code> como contenedor y <code>&lt;li&gt;</code> para cada elemento. El orden no importa.</p>
+        <pre><span class="tag-c">&lt;ul&gt;</span>
+  <span class="tag-c">&lt;li&gt;</span>Fútbol<span class="tag-c">&lt;/li&gt;</span>
+  <span class="tag-c">&lt;li&gt;</span>Música urbana<span class="tag-c">&lt;/li&gt;</span>
+  <span class="tag-c">&lt;li&gt;</span>Videojuegos<span class="tag-c">&lt;/li&gt;</span>
+<span class="tag-c">&lt;/ul&gt;</span></pre>
+        <div class="tip">La <code>&lt;ul&gt;</code> y la <code>&lt;ol&gt;</code> solo pueden tener <code>&lt;li&gt;</code> como hijos directos. El texto va dentro del <code>&lt;li&gt;</code>.</div>
+
+        <h4>2. Lista ordenada — numerada</h4>
+        <p>Usa <code>&lt;ol&gt;</code>. El navegador pone los números automáticamente.</p>
+        <pre><span class="tag-c">&lt;ol&gt;</span>
+  <span class="tag-c">&lt;li&gt;</span>Levantarme<span class="tag-c">&lt;/li&gt;</span>
+  <span class="tag-c">&lt;li&gt;</span>Desayunar<span class="tag-c">&lt;/li&gt;</span>
+  <span class="tag-c">&lt;li&gt;</span>Ir al colegio<span class="tag-c">&lt;/li&gt;</span>
+<span class="tag-c">&lt;/ol&gt;</span></pre>
+
+        <h4>3. Enlace — la etiqueta &lt;a&gt;</h4>
+        <p>La "a" viene de <em>anchor</em> (ancla). El atributo <code>href</code> indica a dónde va el enlace.</p>
+        <div class="concept-box">
+            <div class="concept-label">Estructura del enlace</div>
+            <pre><span class="tag-c">&lt;a</span> <span class="attr-c">href</span>=<span class="str-c">"https://youtube.com"</span><span class="tag-c">&gt;</span>
+  Ir a YouTube
+<span class="tag-c">&lt;/a&gt;</span></pre>
+        </div>
+        <div class="tip"><code>href</code> = destino del enlace. El texto entre las etiquetas es lo que el usuario ve y hace clic.</div>
+
+        <h4>4. Enlace que abre en pestaña nueva</h4>
+        <pre><span class="tag-c">&lt;a</span> <span class="attr-c">href</span>=<span class="str-c">"https://spotify.com"</span>
+   <span class="attr-c">target</span>=<span class="str-c">"_blank"</span><span class="tag-c">&gt;</span>Abrir Spotify<span class="tag-c">&lt;/a&gt;</span></pre>
+        <div class="warn"><code>target="_blank"</code> abre el enlace en una pestaña nueva. Muy útil cuando no quieres que el usuario abandone tu página.</div>
+
+        <h4>5. Enlace dentro de una lista</h4>
+        <p>Puedes combinar listas y enlaces. El <code>&lt;a&gt;</code> va dentro del <code>&lt;li&gt;</code>:</p>
+        <pre><span class="tag-c">&lt;ul&gt;</span>
+  <span class="tag-c">&lt;li&gt;&lt;a</span> <span class="attr-c">href</span>=<span class="str-c">"https://youtube.com"</span><span class="tag-c">&gt;</span>YouTube<span class="tag-c">&lt;/a&gt;&lt;/li&gt;</span>
+  <span class="tag-c">&lt;li&gt;&lt;a</span> <span class="attr-c">href</span>=<span class="str-c">"https://tiktok.com"</span><span class="tag-c">&gt;</span>TikTok<span class="tag-c">&lt;/a&gt;&lt;/li&gt;</span>
+<span class="tag-c">&lt;/ul&gt;</span></pre>
+
+        <h4>6. Separador horizontal &lt;hr&gt;</h4>
+        <p>Una línea decorativa para separar secciones. Es una etiqueta vacía, no necesita cierre.</p>
+        <pre><span class="tag-c">&lt;hr&gt;</span>  <span class="cmt">&lt;!-- línea horizontal --&gt;</span></pre>
+    </div>
+
+    <!-- TAB 2: SIMULADOR -->
+    <div id="tc2" class="tab-content">
+        <h3>Mira cómo se ve cada tipo de lista</h3>
+        <p>Estos son ejemplos reales renderizados. Así verás tu código en la vista previa.</p>
+
+        <div class="sim-wrap">
+            <div class="concept-label">Lista desordenada &lt;ul&gt;</div>
+            <div class="sim-preview">
+                <p><strong>Mis hobbies:</strong></p>
+                <ul>
+                    <li>Escuchar música</li>
+                    <li>Jugar fútbol</li>
+                    <li>Ver series en Netflix</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sim-wrap">
+            <div class="concept-label">Lista ordenada &lt;ol&gt;</div>
+            <div class="sim-preview">
+                <p><strong>Mis canciones favoritas (ranking):</strong></p>
+                <ol>
+                    <li>Tusa — Karol G</li>
+                    <li>BZRP Session 53 — Bizarrap</li>
+                    <li>Hawái — Maluma</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="sim-wrap">
+            <div class="concept-label">Enlace &lt;a&gt; dentro de lista</div>
+            <div class="sim-preview">
+                <p><strong>Mis redes favoritas:</strong></p>
+                <ul>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">Spotify</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sim-wrap">
+            <div class="concept-label">Separador &lt;hr&gt;</div>
+            <div class="sim-preview">
+                <p>Sección 1</p>
+                <hr>
+                <p>Sección 2</p>
+            </div>
+        </div>
+
+        <div class="tip">En tu editor, escribe el código que ves arriba y observa cómo aparece exactamente igual en la vista previa de la derecha.</div>
+    </div>
+
+    <!-- TAB 3: RETO -->
+    <div id="tc3" class="tab-content">
+        <h3>⚔️ Reto — Mi Página Personal</h3>
+        <p>Vas a construir <strong>tu propia página web personal</strong>. En cada sesión la irás ampliando. Hoy empieza con tus gustos e intereses usando listas y enlaces.</p>
+
+        <div class="tip">Esta página habla de ti: tu música favorita, lo que te gusta hacer, tus series, tu equipo de fútbol. ¡Ponle tu toque!</div>
+
+        <h4>Paso 1 — Estructura HTML base</h4>
+        <div class="step-card">
+            <strong>Escribe la estructura completa desde cero</strong>
+            <p>Empieza con <code>&lt;!DOCTYPE html&gt;</code>, luego <code>&lt;html lang="es"&gt;</code>. Dentro pon el <code>&lt;head&gt;</code> con <code>&lt;meta charset="UTF-8"&gt;</code> y un <code>&lt;title&gt;</code> con tu nombre. Después el <code>&lt;body&gt;</code> vacío donde irá todo lo demás.</p>
+        </div>
+
+        <h4>Paso 2 — Tu encabezado personal</h4>
+        <div class="step-card">
+            <strong>Preséntate con &lt;h1&gt; y &lt;p&gt;</strong>
+            <p>Dentro del body escribe un <code>&lt;h1&gt;</code> con tu nombre completo. Debajo un <code>&lt;h2&gt;</code> que diga "Sobre mí" y un <code>&lt;p&gt;</code> contando en 2 frases quién eres: tu grado, de dónde eres y algo que te guste hacer.</p>
+        </div>
+
+        <h4>Paso 3 — Tu lista de hobbies</h4>
+        <div class="step-card">
+            <strong>Lista desordenada de lo que te gusta</strong>
+            <p>Agrega un <code>&lt;h2&gt;</code> que diga "Mis hobbies" y debajo una <code>&lt;ul&gt;</code> con al menos 4 <code>&lt;li&gt;</code> con cosas que disfrutas: deportes, música, películas, videojuegos, cocinar, lo que sea tuyo.</p>
+        </div>
+
+        <h4>Paso 4 — Tu ranking de canciones favoritas</h4>
+        <div class="step-card">
+            <strong>Lista ordenada — tu top musical</strong>
+            <p>Agrega un <code>&lt;h2&gt;</code> "Mis canciones favoritas" y una <code>&lt;ol&gt;</code> con 3 canciones en orden de preferencia. Escribe: nombre de la canción seguido de un guion y el artista. Ej: <em>Hawái — Maluma</em>.</p>
+        </div>
+
+        <h4>Paso 5 — Separador y sección de redes</h4>
+        <div class="step-card">
+            <strong>Un &lt;hr&gt; y tu lista de redes favoritas con enlaces</strong>
+            <p>Pon un <code>&lt;hr&gt;</code> para separar. Luego un <code>&lt;h2&gt;</code> "Mis redes favoritas" y una <code>&lt;ul&gt;</code> donde cada <code>&lt;li&gt;</code> tenga un <code>&lt;a href="url"&gt;</code> que apunte a una red real: YouTube, TikTok, Spotify, Instagram. Usa <code>target="_blank"</code> para que abran en pestaña nueva.</p>
+        </div>
+
+        <h4>Paso 6 — Cierra con un dato curioso</h4>
+        <div class="step-card">
+            <strong>Una última sección con &lt;h2&gt; y &lt;p&gt;</strong>
+            <p>Agrega un <code>&lt;h2&gt;</code> "Un dato curioso de mí" y un <code>&lt;p&gt;</code> contando algo que pocos saben de ti. Puede ser un talento, un miedo, una meta. Cierra el <code>&lt;/body&gt;</code> y el <code>&lt;/html&gt;</code>.</p>
+        </div>
+
+        <div class="warn">El validador verifica que tengas: <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, al menos 3 <code>&lt;li&gt;</code>, un <code>&lt;a href&gt;</code> y un <code>&lt;hr&gt;</code>.</div>
+    </div>
+</div>
+
+<div class="panel panel-mid">
+    <div class="panel-title">📝 Editor de código — mi_pagina.html</div>
+    <div class="editor-container">
+        <div class="line-numbers" id="line-box">1</div>
+        <div class="editor-area">
+            <textarea id="code-textarea" class="code-input" spellcheck="false"
+                oninput="sincronizarEditor()" onscroll="sincronizarScroll()" onkeydown="manejarTeclado(event)"></textarea>
+            <div id="code-highlighted" class="code-highlight"></div>
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-right">
+    <div class="panel-title">🌐 Vista en tiempo real</div>
+    <iframe id="live-preview"></iframe>
+</div>
+</div>
+
+<script>
+const textarea=document.getElementById("code-textarea"),
+      highlight=document.getElementById("code-highlighted"),
+      lineBox=document.getElementById("line-box"),
+      preview=document.getElementById("live-preview"),
+      statusMsg=document.getElementById("status-msg"),
+      progBar=document.getElementById("prog-bar");
+let usbHandle=null;
+
+function cambiarTab(n){
+    [1,2,3].forEach(function(i){
+        document.getElementById("tc"+i).classList.toggle("active",i===n);
+        document.querySelectorAll(".tab-btn")[i-1].classList.toggle("active",i===n);
+    });
+}
+
+function manejarTeclado(e){
+    if(e.key==="Tab"){
+        e.preventDefault();
+        var s=textarea.selectionStart,en=textarea.selectionEnd;
+        textarea.value=textarea.value.substring(0,s)+"    "+textarea.value.substring(en);
+        textarea.selectionStart=textarea.selectionEnd=s+4;
+        sincronizarEditor();
+    }
+    if(e.key===">"){
+        setTimeout(function(){
+            var pos=textarea.selectionStart;
+            var before=textarea.value.substring(0,pos);
+            var m=before.match(/<([a-z][a-z0-9]*)(?:\s[^>]*)?>$/i);
+            if(m){
+                var self=["meta","br","hr","img","input","link","!doctype"];
+                if(!self.includes(m[1].toLowerCase())){
+                    var close="</"+m[1]+">";
+                    textarea.value=textarea.value.substring(0,pos)+close+textarea.value.substring(pos);
+                    textarea.selectionStart=textarea.selectionEnd=pos;
+                    sincronizarEditor();
+                }
+            }
+        },1);
+    }
+}
+
+function sintaxisHTML(t){
+    // 1. Escapar caracteres especiales
+    var s=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    // 2. Colorear sobre texto ya escapado — los patrones buscan &lt; y &gt;
+    // Comentarios
+    s=s.replace(/(&lt;!--[^]*?--&gt;)/g,
+        '<span style="color:#6a9955;font-style:italic">$1</span>');
+    // DOCTYPE
+    s=s.replace(/(&lt;!DOCTYPE\b[^&]*?&gt;)/gi,
+        '<span style="color:#c586c0;font-weight:bold">$1</span>');
+    // Nombre de etiqueta (apertura y cierre)
+    s=s.replace(/((?:&lt;\/?))([a-zA-Z][\w-]*)/g,
+        '<span style="color:#808080">$1</span><span style="color:#569cd6">$2</span>');
+    // Valor de atributo entre comillas dobles
+    s=s.replace(/=(&quot;[^&quot;]*&quot;)/g,
+        '=<span style="color:#ce9178">$1</span>');
+    // Nombre de atributo (palabra antes del =)
+    s=s.replace(/ ([\w-]+)=(?=&quot;)/g,
+        ' <span style="color:#9cdcfe">$1</span>=');
+    return s;
+}
+
+function sincronizarEditor(){
+    var val=textarea.value;
+    highlight.innerHTML=sintaxisHTML(val);
+    preview.srcdoc=val;
+    lineBox.innerHTML=val.split("\n").map(function(_,i){return i+1;}).join("<br>");
+    actualizarProgreso(val);
+}
+
+function sincronizarScroll(){
+    lineBox.scrollTop=textarea.scrollTop;
+    highlight.scrollTop=textarea.scrollTop;
+    highlight.scrollLeft=textarea.scrollLeft;
+}
+
+function actualizarProgreso(c){
+    var cl=c.toLowerCase();
+
+        var checks=[
+            cl.includes("<!doctype"), cl.includes("<ul"), cl.includes("<ol"),
+            cl.includes("<li"), cl.includes("<a "), cl.includes("href"),
+            cl.includes("<hr"), cl.includes("<h1"), cl.includes("<h2"),
+            cl.includes('target="_blank"')||cl.includes("target='_blank'")
+        ];
+    progBar.style.width=(checks.filter(Boolean).length/checks.length*100)+"%";
+}
+
+
+
+// ── MÓDULO SUPABASE ────────────────────────────────────────────────────────
+var SUPA_URL = "https://zwhqdwpxxgztqghhapyj.supabase.co";
+var SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3aHFkd3B4eGd6dHFnaGhhcHlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NzQ0NjgsImV4cCI6MjA5NjI1MDQ2OH0.-bTVDIoo2jFppT5lL_R5QgFNMqUR1HeugROl-vwGYpc";
+var SUPA_HDR = {
+    "Content-Type": "application/json",
+    "apikey": SUPA_KEY,
+    "Authorization": "Bearer " + SUPA_KEY,
+    "Prefer": "return=representation"
+};
+
+var wcaCodigo = localStorage.getItem("wca_codigo");
+var wcaNombre = localStorage.getItem("wca_nombre");
+var wcaEstId  = null;
+
+// Mostrar nombre en status si está logueado
+if (wcaCodigo) {
+    statusMsg.innerText = "✅ " + wcaNombre;
+    statusMsg.style.color = "#4ec9b0";
+    var banner = document.getElementById("banner-online");
+    if (banner) {
+        banner.classList.add("visible");
+        document.getElementById("banner-nombre").innerText = wcaNombre;
+        document.getElementById("banner-codigo").innerText = wcaCodigo;
+    }
+}
+
+// Obtener ID del estudiante — await para garantizar que esté listo
+async function inicializarSesionOnline() {
+    if (!wcaCodigo) return;
+    try {
+        var res  = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + wcaCodigo + "&select=id", {headers: SUPA_HDR});
+        var data = await res.json();
+        if (data.length) {
+            wcaEstId = data[0].id;
+            await cargarCodigoGuardado();
+        }
+    } catch(e) { console.log("Error init:", e); }
+}
+
+async function cargarCodigoGuardado() {
+    if (!wcaEstId) return;
+    try {
+        var res  = await fetch(SUPA_URL + "/rest/v1/progreso?estudiante_id=eq." + wcaEstId + "&sesion_num=eq.2", {headers: SUPA_HDR});
+        var prog = await res.json();
+        if (prog.length && prog[0].codigo_html && prog[0].codigo_html.length > 10) {
+            textarea.value = prog[0].codigo_html;
+            sincronizarEditor();
+            statusMsg.innerText = "☁️ Código cargado — " + wcaNombre;
+            statusMsg.style.color = "#4ec9b0";
+        }
+    } catch(e) { console.log("Error carga:", e); }
+}
+
+async function guardarEnSupabase(htmlCode, completada, xp) {
+    // Si no tenemos ID aún, intentar obtenerlo ahora
+    if (!wcaEstId && wcaCodigo) {
+        try {
+            var res  = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + wcaCodigo + "&select=id", {headers: SUPA_HDR});
+            var data = await res.json();
+            if (data.length) wcaEstId = data[0].id;
+        } catch(e) { return; }
+    }
+    if (!wcaEstId) return;
+
+    try {
+        var resCheck = await fetch(SUPA_URL + "/rest/v1/progreso?estudiante_id=eq." + wcaEstId + "&sesion_num=eq.2", {headers: SUPA_HDR});
+        var existente = await resCheck.json();
+
+        var payload = {
+            estudiante_id: wcaEstId,
+            sesion_num: 2,
+            sesion_nombre: "Listas y enlaces",
+            codigo_html: htmlCode,
+            completada: completada,
+            xp: xp
+        };
+
+        if (existente.length) {
+            await fetch(SUPA_URL + "/rest/v1/progreso?id=eq." + existente[0].id, {
+                method: "PATCH", headers: SUPA_HDR, body: JSON.stringify(payload)
+            });
+        } else {
+            await fetch(SUPA_URL + "/rest/v1/progreso", {
+                method: "POST", headers: SUPA_HDR, body: JSON.stringify(payload)
+            });
+        }
+        console.log("Guardado en Supabase OK — sesión 2");
+    } catch(e) {
+        console.log("Error Supabase:", e);
+        statusMsg.innerText = "❌ Error al guardar";
+        statusMsg.style.color = "#ef5350";
+    }
+}
+
+async function sincronizarUSB() {
+    if (!wcaCodigo) { alert("Primero entra con tu código."); return; }
+
+    var btn = document.getElementById("btn-sync");
+    if (btn) { btn.classList.add("syncing"); btn.innerHTML = "⏳ Sincronizando..."; }
+
+    try {
+        var folder = await usbHandle.getDirectoryHandle("Sesion_02_Listas", {create: false});
+        var fileHandle = null;
+        try { fileHandle = await folder.getFileHandle("mi_pagina.html"); }
+        catch(e) {
+            try { fileHandle = await folder.getFileHandle("index.html"); }
+            catch(e2) {
+                try { fileHandle = await folder.getFileHandle("portafolio.html"); }
+                catch(e3) { throw new Error("Archivo no encontrado"); }
+            }
+        }
+        var file = await fileHandle.getFile();
+        var html = await file.text();
+        var comp = html.length > 200 && html.toLowerCase().includes("<html");
+
+        if (!wcaEstId && wcaCodigo) {
+            var res  = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + wcaCodigo + "&select=id", {headers: SUPA_HDR});
+            var data = await res.json();
+            if (data.length) wcaEstId = data[0].id;
+        }
+
+        await guardarEnSupabase(html, comp, comp ? 100 : 0);
+
+        if (btn) { btn.classList.remove("syncing"); btn.innerHTML = "🔄 Sincronizar USB"; }
+        var okMsg = document.getElementById("sync-ok");
+        if (okMsg) { okMsg.style.display = "inline"; setTimeout(function(){ okMsg.style.display = "none"; }, 3000); }
+        statusMsg.innerText = "☁️ Sincronizado con la nube";
+        statusMsg.style.color = "#4ec9b0";
+    } catch(e) {
+        if (btn) { btn.classList.remove("syncing"); btn.innerHTML = "🔄 Sincronizar USB"; }
+        alert("No se encontró el archivo en la USB. Guarda primero el reto.");
+    }
+}
+
+// Inicializar al cargar la página
+inicializarSesionOnline();
+
+
+async function conectarUSB(){
+    try{
+        usbHandle=await window.showDirectoryPicker({mode:"readwrite"});
+        statusMsg.innerText="✅ USB conectada";
+        statusMsg.style.color="#4caf50";
+        document.getElementById("btn-usb").style.display="none";
+    }catch(e){
+        statusMsg.innerText="❌ Acceso denegado";
+        statusMsg.style.color="#ef5350";
+    }
+}
+
+async function guardarProgresoLocal(){
+    var htmlCode = textarea.value;
+    var c = htmlCode.toLowerCase();
+
+    // ── Validación específica de la sesión 2 ─────────────────────────
+    
+        var ok = c.includes("<ul") && c.includes("<ol") && c.includes("<li") && c.includes("<a ") && c.includes("href") && c.includes("<hr");
+        var f=[];
+        if(!c.includes("<ul"))  f.push("falta lista ul");
+        if(!c.includes("<ol"))  f.push("falta lista ol");
+        if(!c.includes("<li"))  f.push("faltan elementos li");
+        if(!c.includes("<a ")||!c.includes("href")) f.push("falta enlace a href");
+        if(!c.includes("<hr"))  f.push("falta separador hr");
+
+    // ── Guardar en Supabase si hay sesión online (sin necesitar USB) ──────
+    if (wcaCodigo) {
+        await guardarEnSupabase(htmlCode, ok, ok ? 100 : 0);
+        if (ok) {
+            statusMsg.innerText = "🏆 ¡Reto aprobado! +100 XP";
+            statusMsg.style.color = "#4ec9b0";
+            progBar.style.width = "100%";
+            progBar.style.background = "#4ec9b0";
+            if (f.length === 0) {
+                alert("Tu página personal con listas!\n\nLista ul, lista ol, elementos li\nEnlace a href, separador hr");
+            }
+        } else {
+            statusMsg.innerText = "☁️ Guardado en la nube (incompleto)";
+            statusMsg.style.color = "#ffb300";
+            if (f.length > 0) {
+                alert("Guardado en la nube.\n\nTodavía falta:\n• " + f.join("\n• "));
+            }
+        }
+    }
+
+    // ── Guardar también en USB si está vinculada ──────────────────────────
+    if (usbHandle) {
+        try {
+            var folder = await usbHandle.getDirectoryHandle("Sesion_02_Listas", {create:true});
+            var file   = await folder.getFileHandle("mi_pagina.html", {create:true});
+            var writer = await file.createWritable();
+            await writer.write(htmlCode);
+            await writer.close();
+            if (!wcaCodigo) {
+                statusMsg.innerText = ok ? "💾 ¡Guardado en USB!" : "📂 Guardado (incompleto)";
+                statusMsg.style.color = ok ? "#4ec9b0" : "#ffb300";
+                if (!ok && f.length > 0) alert("Guardado en USB.\n\nFalta:\n• " + f.join("\n• "));
+                if (ok) alert("Tu página personal con listas!\n\nLista ul, lista ol, elementos li\nEnlace a href, separador hr");
+            }
+        } catch(err) {
+            console.log("Error USB:", err);
+        }
+    }
+
+    // ── Si no hay ni sesión ni USB ────────────────────────────────────────
+    if (!wcaCodigo && !usbHandle) {
+        statusMsg.innerText = "❌ Error al guardar";
+        statusMsg.style.color = "#ef5350";
+        alert("⚠️ No se pudo guardar.\n\nTienes dos opciones:\n\n1. Entra a htmlacademia.netlify.app con tu código y accede desde ahí.\n\n2. Vincula tu memoria USB con el botón \"Vincular USB\".\n\n¡Tu código lo recibiste al registrarte!");
+    }
+}
+
+</script>
+    <div class="nav-sesiones">
+        <a class="nav-btn nav-btn-prev" href="s01v2_estructura_base.html">← S01: Estructura base</a>
+        <a class="nav-btn nav-btn-home" href="bienvenida.html">🏠 Inicio</a>
+        <a class="nav-btn nav-btn-next" href="s03v2_imagenes.html">S03: Imágenes →</a>
+    </div>
+</body>
+</html>

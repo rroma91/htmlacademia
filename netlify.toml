@@ -1,0 +1,49 @@
+[[redirects]]
+  from = "/s01_estructura_base"
+  to = "/S01_estructura_base.html"
+  status = 301
+
+[[redirects]]
+  from = "/s02_listas_enlaces"
+  to = "/S02_listas_enlaces.html"
+  status = 301
+
+[[redirects]]
+  from = "/s03_imagenes"
+  to = "/S03_imagenes.html"
+  status = 301
+
+[[redirects]]
+  from = "/s04_tipos_enlaces"
+  to = "/S04_tipos_enlaces.html"
+  status = 301
+
+[[redirects]]
+  from = "/s05_tablas"
+  to = "/S05_tablas.html"
+  status = 301
+
+[[redirects]]
+  from = "/s06_intro_css"
+  to = "/S06_intro_css.html"
+  status = 301
+
+[[redirects]]
+  from = "/s07_modelo_caja"
+  to = "/S07_modelo_caja.html"
+  status = 301
+
+[[redirects]]
+  from = "/s08_formularios"
+  to = "/S08_formularios.html"
+  status = 301
+
+[[redirects]]
+  from = "/s09_animaciones"
+  to = "/S09_animaciones.html"
+  status = 301
+
+[[redirects]]
+  from = "/s10_responsive_final"
+  to = "/S10_responsive_final.html"
+  status = 301

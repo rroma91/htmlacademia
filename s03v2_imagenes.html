@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiMxZTFlMWUiLz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNiIgcng9IjAiIGZpbGw9IiMwMDdhY2MiIHk9IjAiLz4KICA8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI2NCIgcng9IjAiIGZpbGw9IiMwMDdhY2MiIHg9IjAiLz4KICA8dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMzYiIAogICAgICAgIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNGVjOWIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4mbHQ7LyZndDs8L3RleHQ+Cjwvc3ZnPg==" type="image/svg+xml">
+    <title>IESFA WebCraft Academy — Sesión 3: Imágenes y Organización</title>
+    <style>
+        :root { --bg:#1e1e1e; --panel:#252526; --header:#2d2d2d; --blue:#007acc; --green:#4ec9b0; --orange:#ffb300; --pink:#f48fb1; --tag:#569cd6; --attr:#9cdcfe; --str:#ce9178; --text:#d4d4d4; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',sans-serif; display:flex; flex-direction:column; height:100vh; background:var(--bg); color:var(--text); overflow:hidden; }
+        header { background:var(--header); padding:10px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111; flex-wrap:wrap; gap:8px; }
+        .hdr-left h2 { font-size:14px; color:#fff; }
+        .hdr-left span { font-size:11px; color:#777; }
+        .hdr-right { display:flex; align-items:center; gap:8px; }
+        .btn { border:none; padding:7px 13px; cursor:pointer; border-radius:4px; font-weight:bold; font-size:12px; }
+        .btn-usb { background:var(--blue); color:#fff; }
+        .btn-save { background:#2e7d32; color:#fff; }
+        .btn-crear { background:#6a1fa2; color:#fff; }
+        .btn-crear:hover { background:#4a0f82; }
+        #status-msg { font-size:12px; font-weight:bold; color:var(--orange); }
+        .workspace { display:flex; flex:1; overflow:hidden; }
+        .panel { display:flex; flex-direction:column; border-right:1px solid #333; overflow:hidden; }
+        .panel-left { width:430px; min-width:300px; }
+        .panel-mid,.panel-right { flex:1; }
+        .panel-title { background:var(--panel); padding:7px 14px; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:#666; border-bottom:1px solid #333; }
+        .tabs-nav { display:flex; background:var(--header); border-bottom:1px solid #333; }
+        .tab-btn { flex:1; background:none; border:none; color:#666; padding:9px 4px; cursor:pointer; font-size:11px; font-weight:bold; border-bottom:2px solid transparent; }
+        .tab-btn.active { color:#fff; border-bottom-color:var(--blue); background:var(--panel); }
+        .tab-content { padding:16px; overflow-y:auto; flex:1; background:var(--panel); font-size:13px; line-height:1.65; display:none; }
+        .tab-content.active { display:block; }
+        h3 { color:#fff; font-size:14px; margin-bottom:10px; padding-left:8px; border-left:3px solid var(--blue); }
+        h4 { color:var(--orange); font-size:11px; margin:14px 0 6px; text-transform:uppercase; letter-spacing:.6px; }
+        p { color:#bbb; margin-bottom:10px; }
+        code { background:#111; padding:2px 5px; border-radius:3px; color:var(--pink); font-family:'Consolas',monospace; font-size:12px; }
+        pre { background:#111; padding:10px 12px; border-radius:6px; margin:8px 0 12px; overflow-x:auto; font-size:12px; line-height:1.7; border-left:3px solid #333; }
+        .tag-c{color:var(--tag);} .attr-c{color:var(--attr);} .str-c{color:var(--str);} .cmt{color:#6a9955;font-style:italic;}
+        .concept-box { background:#1e2a1e; border-radius:6px; padding:12px 14px; margin-bottom:12px; border:1px solid #2a4a2a; }
+        .concept-label { font-size:10px; text-transform:uppercase; color:var(--green); letter-spacing:1px; margin-bottom:6px; font-weight:bold; }
+        .tip { background:#1a2535; border:1px solid #1e4a7a; border-radius:5px; padding:9px 12px; margin:10px 0; font-size:12px; color:#7ec8e3; }
+        .tip::before { content:"💡 "; }
+        .warn { background:#2a1e10; border:1px solid #7a4a1a; border-radius:5px; padding:9px 12px; margin:10px 0; font-size:12px; color:#f0a060; }
+        .warn::before { content:"⚠️ "; }
+        .step-card { background:#2a2a2a; padding:11px 13px; border-radius:5px; margin-bottom:8px; border-left:3px solid var(--green); }
+        .step-card strong { color:var(--orange); display:block; margin-bottom:4px; font-size:12px; }
+        .step-card p { margin:0; color:#ccc; }
+        /* Árbol de carpetas */
+        .folder-tree { background:#111; border-radius:8px; padding:14px 16px; font-family:'Consolas',monospace; font-size:12px; line-height:2; border:1px solid #333; }
+        .folder-tree .folder { color:var(--orange); }
+        .folder-tree .file-html { color:var(--tag); }
+        .folder-tree .file-img { color:var(--green); }
+        .folder-tree .indent { padding-left:18px; border-left:1px solid #333; margin-left:8px; }
+        /* Simulador de imagen */
+        .img-sim { background:#1a1a1a; border-radius:8px; padding:14px; margin:10px 0; border:1px solid #333; }
+        .img-sim input { width:100%; padding:6px 9px; background:#2a2a2a; border:1px solid #444; color:#fff; border-radius:4px; font-size:12px; font-family:monospace; margin-bottom:8px; }
+        .img-sim-preview { background:#fff; border-radius:6px; padding:12px; text-align:center; min-height:80px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px; color:#888; font-size:12px; }
+        .img-sim-preview img { max-width:100%; max-height:120px; border-radius:4px; }
+        .editor-container { flex:1; display:flex; overflow:hidden; background:var(--bg); }
+        .line-numbers { width:38px; padding:14px 6px 14px 0; text-align:right; color:#444; font-family:'Consolas',monospace; font-size:13px; line-height:1.55; user-select:none; border-right:1px solid #2a2a2a; flex-shrink:0; overflow:hidden; }
+        .editor-area { flex:1; position:relative; overflow:hidden; }
+        textarea.code-input { position:absolute; top:0; left:0; width:100%; height:100%; background:transparent; border:none; outline:none; resize:none; color:transparent; caret-color:#fff; font-family:'Consolas',monospace; font-size:13px; line-height:1.55; padding:14px 10px; white-space:pre; overflow:auto; z-index:2; tab-size:4; }
+        div.code-highlight { position:absolute; top:0; left:0; width:100%; height:100%; font-family:'Consolas',monospace; font-size:13px; line-height:1.55; padding:14px 10px; white-space:pre; pointer-events:none; z-index:1; overflow:hidden; color:#d4d4d4; }
+        iframe { flex:1; background:white; border:none; }
+        .progress-bar-wrap { height:3px; background:#333; }
+        .progress-bar { height:3px; background:linear-gradient(90deg,var(--blue),var(--green)); width:0%; transition:width .4s; }
+        .sesion-num { font-size:10px; background:var(--blue); color:#fff; padding:2px 8px; border-radius:10px; }
+    
+        /* BARRA DE NAVEGACIÓN ENTRE SESIONES */
+        .nav-sesiones { background:var(--header); border-top:2px solid #111; padding:8px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-shrink:0; }
+        .nav-btn { border:none; padding:6px 14px; cursor:pointer; border-radius:4px; font-weight:bold; font-size:12px; text-decoration:none; display:inline-flex; align-items:center; gap:5px; transition:.15s; }
+        .nav-btn-prev { background:#2a2a2a; color:#aaa; border:1px solid #444; }
+        .nav-btn-prev:hover { background:#333; color:#fff; }
+        .nav-btn-home { background:#1a2a3a; color:var(--blue); border:1px solid #1e4a7a; }
+        .nav-btn-home:hover { background:#1e3a5a; }
+        .nav-btn-next { background:var(--blue); color:#fff; }
+        .nav-btn-next:hover { background:#005fa3; }
+        .nav-btn-disabled { opacity:.3; cursor:not-allowed; pointer-events:none; }
+        /* ── MODO ONLINE ── */
+        .banner-online {
+            background: linear-gradient(90deg, #0a1a0a, #1a2a1a);
+            border-bottom: 1px solid #2e5e2e;
+            padding: 6px 20px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+        .banner-online.visible { display: flex; }
+        .banner-online .est-info { color: #4ec9b0; font-weight: bold; }
+        .banner-online .est-codigo { color: #666; font-size: 11px; margin-left: 8px; font-family: monospace; }
+        .btn-sync { background: #1a3a1a; color: #4ec9b0; border: 1px solid #2e5e2e;
+                    padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 11px;
+                    font-weight: bold; display: flex; align-items: center; gap: 5px; }
+        .btn-sync:hover { background: #2a4a2a; }
+        .btn-sync.syncing { opacity: .6; pointer-events: none; }
+        .sync-ok { color: #4ec9b0; font-size: 11px; display: none; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="hdr-left">
+        <h2>🖼️ Sesión 3 — Imágenes y Organización de Archivos &nbsp;<span class="sesion-num">3 / 10</span></h2>
+        <span>WebCraft Academy · I.E. San Francisco de Asís · Docente: Omar Rodríguez</span>
+    </div>
+    <div class="hdr-right">
+        <span id="status-msg">⚠️ Vincula tu USB</span>
+        <button id="btn-usb" class="btn btn-usb" onclick="conectarUSB()">📁 Vincular USB</button>
+        <button id="btn-crear" class="btn btn-crear" onclick="crearCarpetaProyecto()" style="display:none;">📂 Crear carpeta del proyecto</button>
+        <button class="btn btn-save" onclick="guardarProgresoLocal()">💾 Validar y Guardar</button>
+    </div>
+</header>
+<div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+
+<div class="workspace">
+<div class="panel panel-left">
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="cambiarTab(1)">📖 Teoría</button>
+        <button class="tab-btn" onclick="cambiarTab(2)">🔬 Simulador</button>
+        <button class="tab-btn" onclick="cambiarTab(3)">⚔️ Reto</button>
+    </div>
+
+    <!-- TAB 1: TEORÍA -->
+    <div id="tc1" class="tab-content active">
+        <h3>Imágenes — dale cara a tu página personal</h3>
+        <p>Una página solo con texto se ve vacía. Las imágenes dan identidad, emoción y contexto. Hoy aprenderás a insertarlas desde tu memoria USB y a organizar los archivos como un programador real.</p>
+
+        <h4>1. Antes de escribir código — organiza tu USB</h4>
+        <p>Las imágenes de tu página deben vivir en una carpeta dentro de tu proyecto. Así el navegador las encuentra aunque no haya internet.</p>
+        <div class="folder-tree">
+            <div><span class="folder">📁 mi_pagina/</span> &nbsp;<span style="color:#555;font-size:11px;">← carpeta raíz de tu proyecto</span></div>
+            <div class="indent">
+                <div><span class="file-html">📄 mi_pagina.html</span> &nbsp;<span style="color:#555;font-size:11px;">← tu archivo HTML</span></div>
+                <div><span class="folder">📁 img/</span> &nbsp;<span style="color:#555;font-size:11px;">← AQUÍ van todas las imágenes</span></div>
+                <div class="indent">
+                    <div><span class="file-img">🖼️ artista.jpg</span></div>
+                    <div><span class="file-img">🖼️ hobby.jpg</span></div>
+                    <div><span class="file-img">🖼️ deporte.jpg</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tip">Crea la carpeta <code>img</code> dentro de la misma carpeta donde está tu <code>mi_pagina.html</code>. Ese es el único lugar donde el navegador las buscará.</div>
+        <div class="warn">Los nombres de archivo no pueden tener espacios, tildes ni mayúsculas. Usa: <code>mi_artista.jpg</code> — no <code>Mi Artista Favorito.JPG</code>.</div>
+
+        <h4>2. Cómo preparar tu proyecto paso a paso</h4>
+        <div class="concept-box">
+            <div class="concept-label">Flujo completo — haz esto en orden</div>
+            <p style="color:#bbb;font-size:12px;margin:0;line-height:2;">
+                <strong style="color:var(--orange);">Antes de clase (en casa o en el descanso):</strong><br>
+                1. Elige las fotos que vas a usar: tu artista favorito y tu hobby o deporte.<br>
+                2. Renómbralas con nombres simples sin espacios: <code>artista.jpg</code> y <code>hobby.jpg</code>.<br>
+                3. Cópialas a tu memoria USB — las organizarás en la clase.<br><br>
+                <strong style="color:var(--orange);">Al inicio de la clase:</strong><br>
+                4. Conecta tu USB y haz clic en <strong>"Vincular USB"</strong>.<br>
+                5. Aparecerá el botón <strong style="color:#c586c0;">📂 Crear carpeta del proyecto</strong> — haz clic en él.<br>
+                6. Esto crea automáticamente la carpeta <code>Sesion_03_Imagenes/</code> y dentro la subcarpeta <code>img/</code>.<br>
+                7. Abre el explorador de archivos, entra a <code>Sesion_03_Imagenes/img/</code> y copia tus fotos ahí.<br>
+                8. ¡Ya puedes escribir tu código!
+            </p>
+        </div>
+        <div class="tip">El botón "Crear carpeta del proyecto" hace todo el trabajo de carpetas por ti — solo aparece después de vincular la USB.</div>
+
+        <h4>3. La etiqueta &lt;img&gt;</h4>
+        <p>Es una etiqueta vacía — no tiene cierre. Necesita dos atributos obligatorios:</p>
+        <div class="concept-box">
+            <div class="concept-label">Ruta local — imagen en tu carpeta img/</div>
+            <pre><span class="tag-c">&lt;img</span> <span class="attr-c">src</span>=<span class="str-c">"img/artista.jpg"</span>
+     <span class="attr-c">alt</span>=<span class="str-c">"Mi artista favorito"</span>
+     <span class="attr-c">width</span>=<span class="str-c">"250"</span><span class="tag-c">&gt;</span></pre>
+        </div>
+        <p><code>src="img/artista.jpg"</code> le dice al navegador: "busca el archivo <code>artista.jpg</code> dentro de la carpeta <code>img</code> que está junto a mi HTML".</p>
+        <div class="warn"><code>alt</code> nunca es opcional. Si la imagen no carga, el <code>alt</code> aparece en su lugar. Los lectores de pantalla para personas con discapacidad visual lo usan siempre.</div>
+
+        <h4>4. Controlar el tamaño</h4>
+        <pre><span class="tag-c">&lt;img</span> <span class="attr-c">src</span>=<span class="str-c">"img/hobby.jpg"</span>
+     <span class="attr-c">alt</span>=<span class="str-c">"Mi hobby"</span>
+     <span class="attr-c">width</span>=<span class="str-c">"300"</span><span class="tag-c">&gt;</span>  <span class="cmt">&lt;!-- ancho en píxeles --&gt;</span></pre>
+        <div class="tip">Usa solo <code>width</code> o solo <code>height</code>, nunca los dos a la vez. El navegador calcula el otro automáticamente para no deformar la imagen.</div>
+
+        <h4>5. Imagen clickeable — &lt;img&gt; dentro de &lt;a&gt;</h4>
+        <p>Envuelve el <code>&lt;img&gt;</code> en un enlace <code>&lt;a&gt;</code> y la imagen se vuelve clickeable:</p>
+        <pre><span class="tag-c">&lt;a</span> <span class="attr-c">href</span>=<span class="str-c">"https://open.spotify.com"</span>
+   <span class="attr-c">target</span>=<span class="str-c">"_blank"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;img</span> <span class="attr-c">src</span>=<span class="str-c">"img/artista.jpg"</span>
+       <span class="attr-c">alt</span>=<span class="str-c">"Ver en Spotify"</span>
+       <span class="attr-c">width</span>=<span class="str-c">"250"</span><span class="tag-c">&gt;</span>
+<span class="tag-c">&lt;/a&gt;</span></pre>
+    </div>
+
+    <!-- TAB 2: SIMULADOR -->
+    <div id="tc2" class="tab-content">
+        <h3>Prueba imágenes en tiempo real</h3>
+        <p>Pega una URL de imagen aquí abajo y ve cómo se renderiza. Así funciona exactamente en tu página.</p>
+
+        <div class="img-sim">
+            <div class="concept-label">Pega una URL de imagen</div>
+            <input type="text" id="sim-url" placeholder="https://picsum.photos/300/200" oninput="actualizarImgSim()">
+            <input type="text" id="sim-alt" placeholder="Texto alternativo (alt)" oninput="actualizarImgSim()">
+            <div class="img-sim-preview" id="sim-preview">
+                <span>La imagen aparecerá aquí</span>
+            </div>
+        </div>
+
+        <div class="tip">Si la imagen no aparece, verifica que la URL empiece con <code>https://</code> y termine en <code>.jpg</code>, <code>.png</code> o <code>.gif</code>.</div>
+
+        <div class="concept-box" style="margin-top:12px;">
+            <div class="concept-label">URLs de prueba que puedes usar</div>
+            <pre>https://picsum.photos/300/200
+https://picsum.photos/200/200
+https://via.placeholder.com/250x150</pre>
+        </div>
+
+        <h4>Cómo se vería en tu página</h4>
+        <div style="background:#fff; border-radius:6px; padding:12px; color:#333; font-size:13px;">
+            <p><strong>Mi artista favorito:</strong></p>
+            <img src="https://picsum.photos/200/120" alt="Imagen de ejemplo" style="width:100%; border-radius:4px; margin-top:6px;">
+            <p style="margin-top:6px; color:#666; font-size:11px;">Foto de mi artista favorito</p>
+        </div>
+    </div>
+
+    <!-- TAB 3: RETO -->
+    <div id="tc3" class="tab-content">
+        <h3>⚔️ Reto — Mi página personal con imágenes</h3>
+        <p>Hoy escribes <strong>tu página personal completa desde cero</strong>, pero esta vez incluyendo imágenes desde tu USB. Practicas todo lo de S1 y S2, y le agregas las fotos que la hacen tuya.</p>
+
+        <div class="tip">El editor está vacío — escribe todo tú mismo. Cada vez que repites la estructura base la vas dominando mejor. Esta es la práctica.</div>
+
+        <h4>Antes de escribir — crea las carpetas del proyecto</h4>
+        <div class="step-card">
+            <strong>Paso 0 — Vincula tu USB y usa el botón morado</strong>
+            <p>Haz clic en <strong>"Vincular USB"</strong> arriba a la derecha. Cuando se conecte, aparecerá el botón morado <strong>📂 Crear carpeta del proyecto</strong>. Haz clic en él — creará automáticamente la carpeta <code>Sesion_03_Imagenes/</code> y dentro de ella la subcarpeta <code>img/</code>. Luego abre el explorador de archivos de tu computador, navega hasta <code>USB → Sesion_03_Imagenes → img/</code> y copia ahí las fotos que trajiste: <code>artista.jpg</code> y <code>hobby.jpg</code>. Una vez las fotos estén en su lugar, empieza a escribir el código.</p>
+        </div>
+
+        <h4>Paso 1 — Estructura base de memoria</h4>
+        <div class="step-card">
+            <strong>El esqueleto completo sin mirar</strong>
+            <p>Escribe <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html lang="es"&gt;</code>, el <code>&lt;head&gt;</code> con <code>charset</code>, <code>viewport</code> y <code>&lt;title&gt;</code> con tu nombre. Abre el <code>&lt;body&gt;</code>. Ya lo hiciste dos veces — esta vez sin copiar.</p>
+        </div>
+
+        <h4>Paso 2 — Tu presentación y tus listas</h4>
+        <div class="step-card">
+            <strong>Todo lo de S1 y S2 de un tirón</strong>
+            <p>Tu <code>&lt;h1&gt;</code> con tu nombre. Un <code>&lt;p&gt;</code> presentándote. Un <code>&lt;hr&gt;</code>. Luego <code>&lt;h2&gt;</code> "Mis hobbies" con <code>&lt;ul&gt;</code> de 4 gustos. Otro <code>&lt;h2&gt;</code> "Mis canciones favoritas" con <code>&lt;ol&gt;</code> de 3 canciones. Termina la sección con <code>&lt;hr&gt;</code>.</p>
+        </div>
+
+        <h4>Paso 3 — Imagen de tu artista favorito</h4>
+        <div class="step-card">
+            <strong>Tu primera &lt;img&gt; desde la carpeta img/</strong>
+            <p>Escribe <code>&lt;h2&gt;Mi artista favorito&lt;/h2&gt;</code>. Luego escribe la etiqueta imagen apuntando al archivo que copiaste en tu carpeta: <code>&lt;img src="img/artista.jpg" alt="Nombre del artista" width="250"&gt;</code>. Verifica en la vista previa que aparece. Debajo un <code>&lt;p&gt;</code> corto sobre por qué te gusta.</p>
+        </div>
+
+        <h4>Paso 4 — Imagen de tu hobby o deporte</h4>
+        <div class="step-card">
+            <strong>Segunda imagen desde la carpeta img/</strong>
+            <p>Un <code>&lt;h2&gt;</code> con el nombre de tu deporte o hobby. Escribe: <code>&lt;img src="img/hobby.jpg" alt="Mi hobby" width="250"&gt;</code>. Si la imagen no aparece en la vista previa, revisa que el nombre del archivo en <code>src</code> coincida exactamente con el nombre real del archivo en tu carpeta <code>img/</code>. Debajo un <code>&lt;p&gt;</code> describiendo la imagen.</p>
+        </div>
+
+        <h4>Paso 5 — La imagen del artista clickeable</h4>
+        <div class="step-card">
+            <strong>Envuelve el &lt;img&gt; en un &lt;a&gt;</strong>
+            <p>Rodea el <code>&lt;img src="img/artista.jpg"...&gt;</code> con un enlace externo que abra el perfil de tu artista en YouTube o Spotify:<br><code>&lt;a href="https://open.spotify.com" target="_blank"&gt;&lt;img src="img/artista.jpg" alt="..." width="250"&gt;&lt;/a&gt;</code>. La imagen viene de tu USB, pero el enlace va a internet.</p>
+        </div>
+
+        <h4>Paso 6 — Cierra con tus redes favoritas</h4>
+        <div class="step-card">
+            <strong>Un &lt;hr&gt; y tu &lt;ul&gt; de enlaces</strong>
+            <p>Agrega <code>&lt;hr&gt;</code>, luego <code>&lt;h2&gt;Mis redes favoritas&lt;/h2&gt;</code> y una <code>&lt;ul&gt;</code> donde cada <code>&lt;li&gt;</code> tenga un <code>&lt;a href="..." target="_blank"&gt;</code> a YouTube, TikTok, Spotify o la red que uses. Cierra <code>&lt;/body&gt;</code> y <code>&lt;/html&gt;</code>.</p>
+        </div>
+
+        <div class="warn">El validador verifica: al menos 2 <code>&lt;img&gt;</code> con <code>alt</code>, una imagen dentro de <code>&lt;a&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code> y <code>&lt;hr&gt;</code>.</div>
+    </div>
+</div>
+
+<div class="panel panel-mid">
+    <div class="panel-title">📝 Editor de código — mi_pagina.html</div>
+    <div class="editor-container">
+        <div class="line-numbers" id="line-box">1</div>
+        <div class="editor-area">
+            <textarea id="code-textarea" class="code-input" spellcheck="false"
+                oninput="sincronizarEditor()" onscroll="sincronizarScroll()" onkeydown="manejarTeclado(event)"></textarea>
+            <div id="code-highlighted" class="code-highlight"></div>
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-right">
+    <div class="panel-title">🌐 Vista en tiempo real</div>
+    <iframe id="live-preview"></iframe>
+</div>
+</div>
+
+<script>
+const textarea=document.getElementById("code-textarea"),
+      highlight=document.getElementById("code-highlighted"),
+      lineBox=document.getElementById("line-box"),
+      preview=document.getElementById("live-preview"),
+      statusMsg=document.getElementById("status-msg"),
+      progBar=document.getElementById("prog-bar");
+let usbHandle=null;
+
+function actualizarImgSim(){
+    const url=document.getElementById("sim-url").value.trim();
+    const alt=document.getElementById("sim-alt").value.trim()||"Imagen de prueba";
+    const prev=document.getElementById("sim-preview");
+    if(url){prev.innerHTML="<img src=\""+url+"\" alt=\""+alt+"\" style=\"max-width:100%;max-height:120px;border-radius:4px;\">";
+    }else{prev.innerHTML="<span style=\"color:#888\">La imagen aparecerá aquí</span>";}
+}
+
+function cambiarTab(n){
+    [1,2,3].forEach(function(i){
+        document.getElementById("tc"+i).classList.toggle("active",i===n);
+        document.querySelectorAll(".tab-btn")[i-1].classList.toggle("active",i===n);
+    });
+}
+
+function manejarTeclado(e){
+    if(e.key==="Tab"){
+        e.preventDefault();
+        var s=textarea.selectionStart,en=textarea.selectionEnd;
+        textarea.value=textarea.value.substring(0,s)+"    "+textarea.value.substring(en);
+        textarea.selectionStart=textarea.selectionEnd=s+4;
+        sincronizarEditor();
+    }
+    if(e.key===">"){
+        setTimeout(function(){
+            var pos=textarea.selectionStart;
+            var before=textarea.value.substring(0,pos);
+            var m=before.match(/<([a-z][a-z0-9]*)(?:\s[^>]*)?>$/i);
+            if(m){
+                var self=["meta","br","hr","img","input","link","!doctype"];
+                if(!self.includes(m[1].toLowerCase())){
+                    var close="</"+m[1]+">";
+                    textarea.value=textarea.value.substring(0,pos)+close+textarea.value.substring(pos);
+                    textarea.selectionStart=textarea.selectionEnd=pos;
+                    sincronizarEditor();
+                }
+            }
+        },1);
+    }
+}
+
+function sintaxisHTML(t){
+    // 1. Escapar caracteres especiales
+    var s=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    // 2. Colorear sobre texto ya escapado — los patrones buscan &lt; y &gt;
+    // Comentarios
+    s=s.replace(/(&lt;!--[^]*?--&gt;)/g,
+        '<span style="color:#6a9955;font-style:italic">$1</span>');
+    // DOCTYPE
+    s=s.replace(/(&lt;!DOCTYPE\b[^&]*?&gt;)/gi,
+        '<span style="color:#c586c0;font-weight:bold">$1</span>');
+    // Nombre de etiqueta (apertura y cierre)
+    s=s.replace(/((?:&lt;\/?))([a-zA-Z][\w-]*)/g,
+        '<span style="color:#808080">$1</span><span style="color:#569cd6">$2</span>');
+    // Valor de atributo entre comillas dobles
+    s=s.replace(/=(&quot;[^&quot;]*&quot;)/g,
+        '=<span style="color:#ce9178">$1</span>');
+    // Nombre de atributo (palabra antes del =)
+    s=s.replace(/ ([\w-]+)=(?=&quot;)/g,
+        ' <span style="color:#9cdcfe">$1</span>=');
+    return s;
+}
+
+function sincronizarEditor(){
+    var val=textarea.value;
+    highlight.innerHTML=sintaxisHTML(val);
+    preview.srcdoc=val;
+    lineBox.innerHTML=val.split("\n").map(function(_,i){return i+1;}).join("<br>");
+    actualizarProgreso(val);
+}
+
+function sincronizarScroll(){
+    lineBox.scrollTop=textarea.scrollTop;
+    highlight.scrollTop=textarea.scrollTop;
+    highlight.scrollLeft=textarea.scrollLeft;
+}
+
+function actualizarProgreso(c){
+    var cl=c.toLowerCase();
+    var imgs=(cl.match(/<img/g)||[]).length;
+    var checks=[
+        cl.includes("<!doctype"),cl.includes("<img"),imgs>=2,
+        cl.includes("alt="),cl.includes("width="),
+        cl.includes("<a ")&&cl.includes("<img"),
+        cl.includes("<ul"),cl.includes("<ol"),cl.includes("<h1"),cl.includes("<h2")
+    ];
+    progBar.style.width=(checks.filter(Boolean).length/checks.length*100)+"%";
+}
+
+
+
+// ── MÓDULO SUPABASE ────────────────────────────────────────────────────────
+var SUPA_URL = "https://zwhqdwpxxgztqghhapyj.supabase.co";
+var SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3aHFkd3B4eGd6dHFnaGhhcHlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NzQ0NjgsImV4cCI6MjA5NjI1MDQ2OH0.-bTVDIoo2jFppT5lL_R5QgFNMqUR1HeugROl-vwGYpc";
+var SUPA_HDR = {
+    "Content-Type": "application/json",
+    "apikey": SUPA_KEY,
+    "Authorization": "Bearer " + SUPA_KEY,
+    "Prefer": "return=representation"
+};
+
+var wcaCodigo = localStorage.getItem("wca_codigo");
+var wcaNombre = localStorage.getItem("wca_nombre");
+var wcaEstId  = null;
+
+// Mostrar nombre en status si está logueado
+if (wcaCodigo) {
+    statusMsg.innerText = "✅ " + wcaNombre;
+    statusMsg.style.color = "#4ec9b0";
+    var banner = document.getElementById("banner-online");
+    if (banner) {
+        banner.classList.add("visible");
+        document.getElementById("banner-nombre").innerText = wcaNombre;
+        document.getElementById("banner-codigo").innerText = wcaCodigo;
+    }
+}
+
+// Obtener ID del estudiante — await para garantizar que esté listo
+async function inicializarSesionOnline() {
+    if (!wcaCodigo) return;
+    try {
+        var res  = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + wcaCodigo + "&select=id", {headers: SUPA_HDR});
+        var data = await res.json();
+        if (data.length) {
+            wcaEstId = data[0].id;
+            await cargarCodigoGuardado();
+        }
+    } catch(e) { console.log("Error init:", e); }
+}
+
+async function cargarCodigoGuardado() {
+    if (!wcaEstId) return;
+    try {
+        var res  = await fetch(SUPA_URL + "/rest/v1/progreso?estudiante_id=eq." + wcaEstId + "&sesion_num=eq.3", {headers: SUPA_HDR});
+        var prog = await res.json();
+        if (prog.length && prog[0].codigo_html && prog[0].codigo_html.length > 10) {
+            textarea.value = prog[0].codigo_html;
+            sincronizarEditor();
+            statusMsg.innerText = "☁️ Código cargado — " + wcaNombre;
+            statusMsg.style.color = "#4ec9b0";
+        }
+    } catch(e) { console.log("Error carga:", e); }
+}
+
+async function guardarEnSupabase(htmlCode, completada, xp) {
+    // Si no tenemos ID aún, intentar obtenerlo ahora
+    if (!wcaEstId && wcaCodigo) {
+        try {
+            var res  = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + wcaCodigo + "&select=id", {headers: SUPA_HDR});
+            var data = await res.json();
+            if (data.length) wcaEstId = data[0].id;
+        } catch(e) { return; }
+    }
+    if (!wcaEstId) return;
+
+    try {
+        var resCheck = await fetch(SUPA_URL + "/rest/v1/progreso?estudiante_id=eq." + wcaEstId + "&sesion_num=eq.3", {headers: SUPA_HDR});
+        var existente = await resCheck.json();
+
+        var payload = {
+            estudiante_id: wcaEstId,
+            sesion_num: 3,
+            sesion_nombre: "Imágenes",
+            codigo_html: htmlCode,
+            completada: completada,
+            xp: xp
+        };
+
+        if (existente.length) {
+            await fetch(SUPA_URL + "/rest/v1/progreso?id=eq." + existente[0].id, {
+                method: "PATCH", headers: SUPA_HDR, body: JSON.stringify(payload)
+            });
+        } else {
+            await fetch(SUPA_URL + "/rest/v1/progreso", {
+                method: "POST", headers: SUPA_HDR, body: JSON.stringify(payload)
+            });
+        }
+        console.log("Guardado en Supabase OK — sesión 3");
+    } catch(e) {
+        console.log("Error Supabase:", e);
+        statusMsg.innerText = "❌ Error al guardar";
+        statusMsg.style.color = "#ef5350";
+    }
+}
+
+async function sincronizarUSB() {
+    if (!wcaCodigo) { alert("Primero entra con tu código."); return; }
+
+    var btn = document.getElementById("btn-sync");
+    if (btn) { btn.classList.add("syncing"); btn.innerHTML = "⏳ Sincronizando..."; }
+
+    try {
+        var folder = await usbHandle.getDirectoryHandle("Sesion_03_Imagenes", {create: false});
+        var fileHandle = null;
+        try { fileHandle = await folder.getFileHandle("mi_pagina.html"); }
+        catch(e) {
+            try { fileHandle = await folder.getFileHandle("index.html"); }
+            catch(e2) {
+                try { fileHandle = await folder.getFileHandle("portafolio.html"); }
+                catch(e3) { throw new Error("Archivo no encontrado"); }
+            }
+        }
+        var file = await fileHandle.getFile();
+        var html = await file.text();
+        var comp = html.length > 200 && html.toLowerCase().includes("<html");
+
+        if (!wcaEstId && wcaCodigo) {
+            var res  = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + wcaCodigo + "&select=id", {headers: SUPA_HDR});
+            var data = await res.json();
+            if (data.length) wcaEstId = data[0].id;
+        }
+
+        await guardarEnSupabase(html, comp, comp ? 100 : 0);
+
+        if (btn) { btn.classList.remove("syncing"); btn.innerHTML = "🔄 Sincronizar USB"; }
+        var okMsg = document.getElementById("sync-ok");
+        if (okMsg) { okMsg.style.display = "inline"; setTimeout(function(){ okMsg.style.display = "none"; }, 3000); }
+        statusMsg.innerText = "☁️ Sincronizado con la nube";
+        statusMsg.style.color = "#4ec9b0";
+    } catch(e) {
+        if (btn) { btn.classList.remove("syncing"); btn.innerHTML = "🔄 Sincronizar USB"; }
+        alert("No se encontró el archivo en la USB. Guarda primero el reto.");
+    }
+}
+
+// Inicializar al cargar la página
+inicializarSesionOnline();
+
+
+async function conectarUSB(){
+    try{
+        usbHandle=await window.showDirectoryPicker({mode:"readwrite"});
+        statusMsg.innerText="✅ USB conectada — crea la carpeta del proyecto";
+        statusMsg.style.color="#4caf50";
+        document.getElementById("btn-usb").style.display="none";
+        document.getElementById("btn-crear").style.display="inline-flex";
+    }catch(e){
+        statusMsg.innerText="❌ Acceso denegado";
+        statusMsg.style.color="#ef5350";
+    }
+}
+
+async function crearCarpetaProyecto(){
+    try{
+        var sesionFolder=await usbHandle.getDirectoryHandle("Sesion_03_Imagenes",{create:true});
+        await sesionFolder.getDirectoryHandle("img",{create:true});
+        statusMsg.innerText="✅ Carpeta Sesion_03_Imagenes/img/ creada";
+        statusMsg.style.color="#4ec9b0";
+        document.getElementById("btn-crear").style.display="none";
+        alert("Listo!\n\nSe crearon en tu USB:\n  Sesion_03_Imagenes/\n  img/\n\nAbre el explorador de archivos,\nentra a: USB > Sesion_03_Imagenes > img/\ny copia ahi tus fotos:\n  artista.jpg\n  hobby.jpg\n\nLuego vuelve aqui y escribe tu codigo.");
+    }catch(err){
+        statusMsg.innerText="❌ No se pudo crear la carpeta";
+        statusMsg.style.color="#ef5350";
+    }
+}
+
+async function guardarProgresoLocal(){
+    var htmlCode = textarea.value;
+    var c = htmlCode.toLowerCase();
+
+    // ── Validación específica de la sesión 3 ─────────────────────────
+    
+        var imgs=(c.match(/<img/g)||[]).length;
+        var ok = imgs>=2 && c.includes("alt=") && c.includes("<a ")&&c.includes("<img");
+        var f=[];
+        if(imgs<2)           f.push("necesitas al menos 2 imágenes");
+        if(!c.includes("alt=")) f.push("falta atributo alt");
+        if(!(c.includes("<a ")&&c.includes("<img"))) f.push("falta imagen dentro de enlace");
+
+    // ── Guardar en Supabase si hay sesión online (sin necesitar USB) ──────
+    if (wcaCodigo) {
+        await guardarEnSupabase(htmlCode, ok, ok ? 100 : 0);
+        if (ok) {
+            statusMsg.innerText = "🏆 ¡Reto aprobado! +100 XP";
+            statusMsg.style.color = "#4ec9b0";
+            progBar.style.width = "100%";
+            progBar.style.background = "#4ec9b0";
+            if (f.length === 0) {
+                alert("Tu página ya tiene fotos!\n\n2 imágenes con alt\nImagen clickeable");
+            }
+        } else {
+            statusMsg.innerText = "☁️ Guardado en la nube (incompleto)";
+            statusMsg.style.color = "#ffb300";
+            if (f.length > 0) {
+                alert("Guardado en la nube.\n\nTodavía falta:\n• " + f.join("\n• "));
+            }
+        }
+    }
+
+    // ── Guardar también en USB si está vinculada ──────────────────────────
+    if (usbHandle) {
+        try {
+            var folder = await usbHandle.getDirectoryHandle("Sesion_03_Imagenes", {create:true});
+            var file   = await folder.getFileHandle("mi_pagina.html", {create:true});
+            var writer = await file.createWritable();
+            await writer.write(htmlCode);
+            await writer.close();
+            if (!wcaCodigo) {
+                statusMsg.innerText = ok ? "💾 ¡Guardado en USB!" : "📂 Guardado (incompleto)";
+                statusMsg.style.color = ok ? "#4ec9b0" : "#ffb300";
+                if (!ok && f.length > 0) alert("Guardado en USB.\n\nFalta:\n• " + f.join("\n• "));
+                if (ok) alert("Tu página ya tiene fotos!\n\n2 imágenes con alt\nImagen clickeable");
+            }
+        } catch(err) {
+            console.log("Error USB:", err);
+        }
+    }
+
+    // ── Si no hay ni sesión ni USB ────────────────────────────────────────
+    if (!wcaCodigo && !usbHandle) {
+        statusMsg.innerText = "❌ Error al guardar";
+        statusMsg.style.color = "#ef5350";
+        alert("⚠️ No se pudo guardar.\n\nTienes dos opciones:\n\n1. Entra a htmlacademia.netlify.app con tu código y accede desde ahí.\n\n2. Vincula tu memoria USB con el botón \"Vincular USB\".\n\n¡Tu código lo recibiste al registrarte!");
+    }
+}
+
+</script>
+    <div class="nav-sesiones">
+        <a class='nav-btn nav-btn-prev' href='s02v2_listas_enlaces.html'>← S02: Listas y enlaces</a>
+        <a class='nav-btn nav-btn-home' href='bienvenida.html'>🏠 Inicio</a>
+        <a class='nav-btn nav-btn-next' href='s04v2_tipos_enlaces.html'>S04: Tipos de enlaces →</a>
+    </div>
+</body>
+</html>

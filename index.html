@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCraft Academy — Acceso</title>
+    <style>
+        :root {
+            --bg: #0f0f1a;
+            --card: #1a1a2e;
+            --border: #2a2a4a;
+            --blue: #007acc;
+            --green: #4ec9b0;
+            --orange: #ffb300;
+            --text: #e0e0e0;
+            --muted: #666;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: #111125;
+            border-bottom: 2px solid var(--blue);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { font-size: 24px; }
+        .logo-text h1 { font-size: 16px; color: #fff; }
+        .logo-text p  { font-size: 11px; color: var(--muted); }
+
+        /* ── MAIN ── */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 16px;
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 36px 40px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 8px 40px rgba(0,0,0,.4);
+        }
+        .card-title {
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .card-sub {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        /* ── TABS ── */
+        .tab-switch {
+            display: flex;
+            background: #111125;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 28px;
+            gap: 4px;
+        }
+        .tab-switch button {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--muted);
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+        .tab-switch button.active {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        /* ── FORM ── */
+        .form-group { margin-bottom: 18px; }
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+        input, select {
+            width: 100%;
+            padding: 11px 14px;
+            background: #111125;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: #fff;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color .2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--blue);
+        }
+        input::placeholder { color: #444; }
+
+        /* ── BOTÓN ── */
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s;
+            margin-top: 6px;
+        }
+        .btn-primary:hover { background: #005fa3; }
+        .btn-primary:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+        /* ── MENSAJE CÓDIGO GENERADO ── */
+        .codigo-box {
+            background: #0a1a0a;
+            border: 2px solid var(--green);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+        .codigo-box .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .codigo-box .codigo { font-size: 28px; font-weight: 900; color: var(--green); font-family: 'Consolas', monospace; letter-spacing: 2px; }
+        .codigo-box .instruccion { font-size: 12px; color: #aaa; margin-top: 10px; line-height: 1.5; }
+
+        /* ── ALERT ── */
+        .alert {
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .alert-err  { background: #2a0a0a; border: 1px solid #7d2e2e; color: #ef5350; }
+        .alert-ok   { background: #0a2a0a; border: 1px solid #2e7d32; color: #4caf50; }
+
+        /* ── SPINNER ── */
+        .spinner {
+            display: inline-block;
+            width: 16px; height: 16px;
+            border: 2px solid #fff3;
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin .6s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 11px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">💻</div>
+        <div class="logo-text">
+            <h1>WebCraft Academy</h1>
+            <p>I.E. San Francisco de Asís · Apartadó</p>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="card">
+        <div class="card-title">Bienvenido</div>
+        <div class="card-sub">Registrate por primera vez o entra con tu código</div>
+
+        <div class="tab-switch">
+            <button class="active" onclick="mostrarTab('registro')">📝 Registrarme</button>
+            <button onclick="mostrarTab('login')">🔑 Tengo código</button>
+        </div>
+
+        <!-- ── REGISTRO ── -->
+        <div id="tab-registro">
+            <div class="alert alert-err" id="err-registro"></div>
+            <div class="form-group">
+                <label>Tu nombre completo</label>
+                <input type="text" id="reg-nombre" placeholder="Ej: Valentina Ríos Pérez" maxlength="80">
+            </div>
+            <div class="form-group">
+                <label>Tu grupo</label>
+                <select id="reg-grupo">
+                    <option value="">-- Selecciona tu grupo --</option>
+                    <option value="9A">9° A</option>
+                    <option value="9B">9° B</option>
+                    <option value="10A">10° A</option>
+                    <option value="10B">10° B</option>
+                    <option value="11A">11° A</option>
+                    <option value="11B">11° B</option>
+                </select>
+            </div>
+            <button class="btn-primary" id="btn-registro" onclick="registrar()">Generar mi código</button>
+
+            <div class="codigo-box" id="codigo-generado">
+                <div class="label">Tu código de acceso</div>
+                <div class="codigo" id="codigo-display"></div>
+                <div class="instruccion">
+                    📌 <strong>Guarda este código</strong> — lo necesitarás cada vez que entres.<br>
+                    Anótalo en tu cuaderno o toma una foto.
+                </div>
+                <button class="btn-primary" style="margin-top:16px;" onclick="entrarConCodigo()">
+                    ▶ Entrar a la plataforma
+                </button>
+            </div>
+        </div>
+
+        <!-- ── LOGIN ── -->
+        <div id="tab-login" style="display:none;">
+            <div class="alert alert-err" id="err-login"></div>
+            <div class="alert alert-ok" id="ok-login"></div>
+            <div class="form-group">
+                <label>Tu código de acceso</label>
+                <input type="text" id="login-codigo" placeholder="Ej: IESFA-9A-001"
+                    style="font-family:'Consolas',monospace; font-size:16px; letter-spacing:1px; text-transform:uppercase;"
+                    oninput="this.value=this.value.toUpperCase()">
+            </div>
+            <button class="btn-primary" id="btn-login" onclick="login()">Entrar</button>
+        </div>
+    </div>
+</main>
+
+<footer>WebCraft Academy · Tecnología e Informática · 2025</footer>
+
+<script>
+const SUPA_URL = "https://zwhqdwpxxgztqghhapyj.supabase.co";
+const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3aHFkd3B4eGd6dHFnaGhhcHlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NzQ0NjgsImV4cCI6MjA5NjI1MDQ2OH0.-bTVDIoo2jFppT5lL_R5QgFNMqUR1HeugROl-vwGYpc";
+
+const headers = {
+    "Content-Type": "application/json",
+    "apikey": SUPA_KEY,
+    "Authorization": "Bearer " + SUPA_KEY,
+    "Prefer": "return=representation"
+};
+
+var codigoActual = null;
+
+// ── Tabs ──────────────────────────────────────────────────────────────────
+function mostrarTab(tab) {
+    document.getElementById("tab-registro").style.display = tab === "registro" ? "block" : "none";
+    document.getElementById("tab-login").style.display    = tab === "login"    ? "block" : "none";
+    document.querySelectorAll(".tab-switch button").forEach(function(b, i) {
+        b.classList.toggle("active", (tab === "registro" && i === 0) || (tab === "login" && i === 1));
+    });
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────
+function mostrarError(id, msg) {
+    var el = document.getElementById(id);
+    el.innerText = msg;
+    el.style.display = "block";
+}
+function ocultarError(id) {
+    document.getElementById(id).style.display = "none";
+}
+function setLoading(btnId, loading) {
+    var btn = document.getElementById(btnId);
+    btn.disabled = loading;
+    btn.innerHTML = loading
+        ? "<span class='spinner'></span> Procesando..."
+        : (btnId === "btn-registro" ? "Generar mi código" : "Entrar");
+}
+
+// ── Generar código único ───────────────────────────────────────────────────
+function generarCodigo(grupo) {
+    var num = Math.floor(Math.random() * 900) + 100;
+    return "IESFA-" + grupo + "-" + num;
+}
+
+// ── Registrar ──────────────────────────────────────────────────────────────
+async function registrar() {
+    ocultarError("err-registro");
+    document.getElementById("codigo-generado").style.display = "none";
+
+    var nombre = document.getElementById("reg-nombre").value.trim();
+    var grupo  = document.getElementById("reg-grupo").value;
+
+    if (!nombre) { mostrarError("err-registro", "⚠️ Escribe tu nombre completo."); return; }
+    if (!grupo)  { mostrarError("err-registro", "⚠️ Selecciona tu grupo."); return; }
+    if (nombre.length < 5) { mostrarError("err-registro", "⚠️ Escribe tu nombre completo."); return; }
+
+    setLoading("btn-registro", true);
+
+    // Generar código único — verificar que no exista
+    var codigo = null;
+    var intentos = 0;
+    while (!codigo && intentos < 10) {
+        var candidato = generarCodigo(grupo);
+        var res = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + candidato, { headers: headers });
+        var data = await res.json();
+        if (data.length === 0) codigo = candidato;
+        intentos++;
+    }
+
+    if (!codigo) {
+        mostrarError("err-registro", "❌ Error al generar código. Intenta de nuevo.");
+        setLoading("btn-registro", false);
+        return;
+    }
+
+    // Insertar en Supabase
+    var res = await fetch(SUPA_URL + "/rest/v1/estudiantes", {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({ codigo: codigo, nombre: nombre, grupo: grupo })
+    });
+
+    if (!res.ok) {
+        mostrarError("err-registro", "❌ Error al registrar. Intenta de nuevo.");
+        setLoading("btn-registro", false);
+        return;
+    }
+
+    // Éxito
+    codigoActual = codigo;
+    document.getElementById("codigo-display").innerText = codigo;
+    document.getElementById("codigo-generado").style.display = "block";
+    setLoading("btn-registro", false);
+
+    // Guardar en localStorage
+    localStorage.setItem("wca_codigo", codigo);
+    localStorage.setItem("wca_nombre", nombre);
+    localStorage.setItem("wca_grupo",  grupo);
+}
+
+// ── Login ──────────────────────────────────────────────────────────────────
+async function login() {
+    ocultarError("err-login");
+    document.getElementById("ok-login").style.display = "none";
+
+    var codigo = document.getElementById("login-codigo").value.trim().toUpperCase();
+    if (!codigo) { mostrarError("err-login", "⚠️ Escribe tu código de acceso."); return; }
+
+    setLoading("btn-login", true);
+
+    var res = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + codigo, { headers: headers });
+    var data = await res.json();
+
+    if (data.length === 0) {
+        mostrarError("err-login", "❌ Código no encontrado. Verifica que lo escribiste bien.");
+        setLoading("btn-login", false);
+        return;
+    }
+
+    var est = data[0];
+    codigoActual = codigo;
+
+    // Actualizar último acceso
+    await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + codigo, {
+        method: "PATCH",
+        headers: headers,
+        body: JSON.stringify({ ultimo_acceso: new Date().toISOString() })
+    });
+
+    // Guardar sesión
+    localStorage.setItem("wca_codigo", codigo);
+    localStorage.setItem("wca_nombre", est.nombre);
+    localStorage.setItem("wca_grupo",  est.grupo);
+
+    document.getElementById("ok-login").innerText = "✅ ¡Hola " + est.nombre.split(" ")[0] + "! Entrando...";
+    document.getElementById("ok-login").style.display = "block";
+    setLoading("btn-login", false);
+
+    setTimeout(function() { window.location.href = "bienvenida.html"; }, 1000);
+}
+
+function entrarConCodigo() {
+    if (codigoActual) window.location.href = "bienvenida.html";
+}
+
+// ── Enter key ─────────────────────────────────────────────────────────────
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        if (document.getElementById("tab-login").style.display !== "none") login();
+        else registrar();
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiMxZTFlMWUiLz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNiIgcng9IjAiIGZpbGw9IiMwMDdhY2MiIHk9IjAiLz4KICA8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI2NCIgcng9IjAiIGZpbGw9IiMwMDdhY2MiIHg9IjAiLz4KICA8dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMzYiIAogICAgICAgIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNGVjOWIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4mbHQ7LyZndDs8L3RleHQ+Cjwvc3ZnPg==" type="image/svg+xml">
+    <title>IESFA WebCraft Academy — Sesión 6: Introducción a CSS</title>
+    <style>
+        :root { --bg:#1e1e1e; --panel:#252526; --header:#2d2d2d; --blue:#007acc; --green:#4ec9b0; --orange:#ffb300; --pink:#f48fb1; --tag:#569cd6; --attr:#9cdcfe; --str:#ce9178; --text:#d4d4d4; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',sans-serif; display:flex; flex-direction:column; height:100vh; background:var(--bg); color:var(--text); overflow:hidden; }
+        header { background:var(--header); padding:10px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111; flex-wrap:wrap; gap:8px; }
+        .hdr-left h2 { font-size:14px; color:#fff; }
+        .hdr-left span { font-size:11px; color:#777; }
+        .hdr-right { display:flex; align-items:center; gap:8px; }
+        .btn { border:none; padding:7px 13px; cursor:pointer; border-radius:4px; font-weight:bold; font-size:12px; }
+        .btn-usb { background:var(--blue); color:#fff; }
+        .btn-save { background:#2e7d32; color:#fff; }
+        #status-msg { font-size:12px; font-weight:bold; color:var(--orange); }
+        .workspace { display:flex; flex:1; overflow:hidden; }
+        .panel { display:flex; flex-direction:column; border-right:1px solid #333; overflow:hidden; }
+        .panel-left { width:430px; min-width:300px; }
+        .panel-mid,.panel-right { flex:1; }
+        .panel-title { background:var(--panel); padding:7px 14px; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:#666; border-bottom:1px solid #333; }
+        .tabs-nav { display:flex; background:var(--header); border-bottom:1px solid #333; }
+        .tab-btn { flex:1; background:none; border:none; color:#666; padding:9px 4px; cursor:pointer; font-size:11px; font-weight:bold; border-bottom:2px solid transparent; }
+        .tab-btn.active { color:#fff; border-bottom-color:var(--blue); background:var(--panel); }
+        .tab-content { padding:16px; overflow-y:auto; flex:1; background:var(--panel); font-size:13px; line-height:1.65; display:none; }
+        .tab-content.active { display:block; }
+        h3 { color:#fff; font-size:14px; margin-bottom:10px; padding-left:8px; border-left:3px solid var(--blue); }
+        h4 { color:var(--orange); font-size:11px; margin:14px 0 6px; text-transform:uppercase; letter-spacing:.6px; }
+        p { color:#bbb; margin-bottom:10px; }
+        code { background:#111; padding:2px 5px; border-radius:3px; color:var(--pink); font-family:'Consolas',monospace; font-size:12px; }
+        pre { background:#111; padding:10px 12px; border-radius:6px; margin:8px 0 12px; overflow-x:auto; font-size:12px; line-height:1.7; border-left:3px solid #333; color:#d4d4d4; }
+        .concept-box { background:#1e2a1e; border-radius:6px; padding:12px 14px; margin-bottom:12px; border:1px solid #2a4a2a; }
+        .concept-label { font-size:10px; text-transform:uppercase; color:var(--green); letter-spacing:1px; margin-bottom:6px; font-weight:bold; }
+        .tip { background:#1a2535; border:1px solid #1e4a7a; border-radius:5px; padding:9px 12px; margin:10px 0; font-size:12px; color:#7ec8e3; }
+        .tip::before { content:"💡 "; }
+        .warn { background:#2a1e10; border:1px solid #7a4a1a; border-radius:5px; padding:9px 12px; margin:10px 0; font-size:12px; color:#f0a060; }
+        .warn::before { content:"⚠️ "; }
+        .step-card { background:#2a2a2a; padding:11px 13px; border-radius:5px; margin-bottom:8px; border-left:3px solid var(--green); }
+        .step-card strong { color:var(--orange); display:block; margin-bottom:4px; font-size:12px; }
+        .step-card p { margin:0; color:#ccc; }
+        /* Demo en vivo en el simulador */
+        .demo-box { background:#fff; border-radius:6px; padding:14px; margin:10px 0; font-size:13px; }
+        .editor-container { flex:1; display:flex; overflow:hidden; background:var(--bg); }
+        .line-numbers { width:38px; padding:14px 6px 14px 0; text-align:right; color:#444; font-family:'Consolas',monospace; font-size:13px; line-height:1.55; user-select:none; border-right:1px solid #2a2a2a; flex-shrink:0; overflow:hidden; }
+        .editor-area { flex:1; position:relative; overflow:hidden; }
+        textarea.code-input { position:absolute; top:0; left:0; width:100%; height:100%; background:transparent; border:none; outline:none; resize:none; color:transparent; caret-color:#fff; font-family:'Consolas',monospace; font-size:13px; line-height:1.55; padding:14px 10px; white-space:pre; overflow:auto; z-index:2; tab-size:4; }
+        div.code-highlight { position:absolute; top:0; left:0; width:100%; height:100%; font-family:'Consolas',monospace; font-size:13px; line-height:1.55; padding:14px 10px; white-space:pre; pointer-events:none; z-index:1; overflow:hidden; color:#d4d4d4; }
+        iframe { flex:1; background:white; border:none; }
+        .progress-bar-wrap { height:3px; background:#333; }
+        .progress-bar { height:3px; background:linear-gradient(90deg,var(--blue),var(--green)); width:0%; transition:width .4s; }
+        .sesion-num { font-size:10px; background:var(--blue); color:#fff; padding:2px 8px; border-radius:10px; }
+        .nav-sesiones { background:var(--header); border-top:2px solid #111; padding:8px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-shrink:0; }
+        .nav-btn { border:none; padding:6px 14px; cursor:pointer; border-radius:4px; font-weight:bold; font-size:12px; text-decoration:none; display:inline-flex; align-items:center; gap:5px; transition:.15s; }
+        .nav-btn-prev { background:#2a2a2a; color:#aaa; border:1px solid #444; }
+        .nav-btn-prev:hover { background:#333; color:#fff; }
+        .nav-btn-home { background:#1a2a3a; color:var(--blue); border:1px solid #1e4a7a; }
+        .nav-btn-home:hover { background:#1e3a5a; }
+        .nav-btn-next { background:var(--blue); color:#fff; }
+        .nav-btn-next:hover { background:#005fa3; }
+        .nav-btn-disabled { opacity:.3; cursor:not-allowed; pointer-events:none; }
+        /* ── MODO ONLINE ── */
+        .banner-online {
+            background: linear-gradient(90deg, #0a1a0a, #1a2a1a);
+            border-bottom: 1px solid #2e5e2e;
+            padding: 6px 20px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+        .banner-online.visible { display: flex; }
+        .banner-online .est-info { color: #4ec9b0; font-weight: bold; }
+        .banner-online .est-codigo { color: #666; font-size: 11px; margin-left: 8px; font-family: monospace; }
+        .btn-sync { background: #1a3a1a; color: #4ec9b0; border: 1px solid #2e5e2e;
+                    padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 11px;
+                    font-weight: bold; display: flex; align-items: center; gap: 5px; }
+        .btn-sync:hover { background: #2a4a2a; }
+        .btn-sync.syncing { opacity: .6; pointer-events: none; }
+        .sync-ok { color: #4ec9b0; font-size: 11px; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="hdr-left">
+        <h2>🎨 Sesión 6 — Introducción a CSS &nbsp;<span class="sesion-num">6 / 10</span></h2>
+        <span>WebCraft Academy · I.E. San Francisco de Asís · Docente: Omar Rodríguez</span>
+    </div>
+    <div class="hdr-right">
+        <span id="status-msg">⚠️ Vincula tu USB</span>
+        <button id="btn-usb" class="btn btn-usb" onclick="conectarUSB()">📁 Vincular USB</button>
+        <button class="btn btn-save" onclick="guardarProgresoLocal()">💾 Validar y Guardar</button>
+    </div>
+</header>
+<div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+
+<div class="workspace">
+
+<div class="panel panel-left">
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="cambiarTab(1)">📖 Teoría</button>
+        <button class="tab-btn" onclick="cambiarTab(2)">✏️ Guía</button>
+        <button class="tab-btn" onclick="cambiarTab(3)">⚔️ Reto</button>
+    </div>
+
+    <!-- TAB 1: TEORÍA -->
+    <div id="tc1" class="tab-content active">
+        <h3>CSS — el lenguaje del diseño web</h3>
+        <p>Hasta ahora nuestras páginas se ven blancas con texto negro. Eso es porque HTML solo estructura — CSS es quien les da color, tamaño, fuente y todo el aspecto visual.</p>
+
+        <h4>1. Dónde va el CSS — el bloque &lt;style&gt;</h4>
+        <p>El CSS interno va dentro del <code>&lt;head&gt;</code>, en un bloque <code>&lt;style&gt;</code>:</p>
+        <pre>&lt;head&gt;
+  &lt;style&gt;
+    /* aquí va el CSS */
+  &lt;/style&gt;
+&lt;/head&gt;</pre>
+
+        <h4>2. Cómo se escribe una regla CSS</h4>
+        <div class="concept-box">
+            <div class="concept-label">Estructura de una regla</div>
+            <pre><span style="color:#dcdcaa">selector</span> {
+  <span style="color:#9cdcfe">propiedad</span>: <span style="color:#ce9178">valor</span>;
+}</pre>
+        </div>
+        <p><strong style="color:#dcdcaa">Selector</strong> — la etiqueta HTML a estilizar (<code>body</code>, <code>h1</code>, <code>p</code>).<br>
+        <strong style="color:#9cdcfe">Propiedad</strong> — qué cambiamos (<code>color</code>, <code>font-size</code>, <code>background-color</code>).<br>
+        <strong style="color:#ce9178">Valor</strong> — el nuevo ajuste (<code>red</code>, <code>20px</code>, <code>#007acc</code>).</p>
+        <div class="warn">Cada declaración termina en punto y coma <code>;</code> — sin él el CSS deja de funcionar.</div>
+
+        <h4>3. Propiedades esenciales</h4>
+        <div class="concept-box">
+            <div class="concept-label">Colores y fondo</div>
+            <pre><span style="color:#9cdcfe">color</span>: <span style="color:#ce9178">red</span>;              /* color del texto */
+<span style="color:#9cdcfe">background-color</span>: <span style="color:#ce9178">#f0f4f8</span>;  /* fondo del elemento */</pre>
+        </div>
+        <div class="concept-box">
+            <div class="concept-label">Tipografía</div>
+            <pre><span style="color:#9cdcfe">font-family</span>: <span style="color:#ce9178">sans-serif</span>;   /* tipo de letra */
+<span style="color:#9cdcfe">font-size</span>: <span style="color:#ce9178">20px</span>;           /* tamaño */
+<span style="color:#9cdcfe">font-weight</span>: <span style="color:#ce9178">bold</span>;         /* negrita */
+<span style="color:#9cdcfe">text-align</span>: <span style="color:#ce9178">center</span>;       /* alineación */</pre>
+        </div>
+        <div class="concept-box">
+            <div class="concept-label">Espaciado simple</div>
+            <pre><span style="color:#9cdcfe">padding</span>: <span style="color:#ce9178">10px</span>;   /* espacio interior */
+<span style="color:#9cdcfe">margin</span>: <span style="color:#ce9178">20px</span>;    /* espacio exterior */</pre>
+        </div>
+
+        <h4>4. Tipos de selectores básicos</h4>
+        <pre><span style="color:#dcdcaa">h1</span>     { }   /* etiqueta directa */
+<span style="color:#dcdcaa">.titulo</span> { }   /* clase — el elemento tiene class="titulo" */
+<span style="color:#dcdcaa">#cabeza</span> { }   /* id — el elemento tiene id="cabeza" */</pre>
+        <div class="tip">Las clases (<code>.</code>) se pueden usar en varios elementos. Los ids (<code>#</code>) deben ser únicos en la página.</div>
+
+        <h4>5. Colores en CSS</h4>
+        <pre><span style="color:#9cdcfe">color</span>: <span style="color:#ce9178">red</span>;           /* nombre */
+<span style="color:#9cdcfe">color</span>: <span style="color:#ce9178">#007acc</span>;      /* hexadecimal */
+<span style="color:#9cdcfe">color</span>: <span style="color:#ce9178">rgb(0,122,204)</span>;/* RGB */</pre>
+    </div>
+
+    <!-- TAB 2: GUÍA -->
+    <div id="tc2" class="tab-content">
+        <h3>✏️ Guía de escritura paso a paso</h3>
+        <p>El editor está vacío. Escribe en este orden exacto y observa cómo cambia la vista previa en tiempo real.</p>
+
+        <div class="step-card">
+            <strong>Paso 1 — Estructura HTML base</strong>
+            <p>Escribe el esqueleto completo de memoria: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html lang="es"&gt;</code>, <code>&lt;head&gt;</code> con charset, viewport y <code>&lt;title&gt;</code>. Dentro del head abre un bloque <code>&lt;style&gt;&lt;/style&gt;</code> vacío — aquí irá todo tu CSS. Luego el <code>&lt;body&gt;</code>.</p>
+        </div>
+
+        <div class="step-card">
+            <strong>Paso 2 — Contenido en el body</strong>
+            <p>Dentro del <code>&lt;body&gt;</code> escribe un <code>&lt;h1&gt;</code> con tu nombre, un <code>&lt;h2&gt;</code> "Sobre mí" y un <code>&lt;p&gt;</code> con dos frases tuyas. Guarda y verás texto negro sobre fondo blanco — eso cambia en el paso siguiente.</p>
+        </div>
+
+        <div class="step-card">
+            <strong>Paso 3 — Tu primer selector: body</strong>
+            <p>Sube al <code>&lt;style&gt;</code> y escribe:</p>
+            <pre style="margin:6px 0 0;">body {
+  background-color: #f0f4f8;
+  font-family: sans-serif;
+  color: #333;
+}</pre>
+            <p style="margin-top:6px;">Observa en la vista previa cómo cambia el fondo y la fuente al instante.</p>
+        </div>
+
+        <div class="step-card">
+            <strong>Paso 4 — Estiliza los títulos</strong>
+            <p>Debajo de la regla del body agrega:</p>
+            <pre style="margin:6px 0 0;">h1 {
+  color: #007acc;
+  text-align: center;
+  font-size: 32px;
+}
+h2 {
+  color: #2e7d32;
+  border-bottom: 2px solid #2e7d32;
+  padding-bottom: 4px;
+}</pre>
+        </div>
+
+        <div class="step-card">
+            <strong>Paso 5 — Una clase propia</strong>
+            <p>En el body agrega <code>&lt;p class="destacado"&gt;Este texto está destacado.&lt;/p&gt;</code>. En el style escribe:</p>
+            <pre style="margin:6px 0 0;">.destacado {
+  background-color: #fff3cd;
+  padding: 10px;
+  font-weight: bold;
+}</pre>
+        </div>
+    </div>
+
+    <!-- TAB 3: RETO -->
+    <div id="tc3" class="tab-content">
+        <h3>⚔️ Reto — Mi página personal estilizada</h3>
+        <p>Escribe desde cero tu página personal con CSS. Debe verse con diseño propio — nada de blanco y negro. Usa todo lo aprendido hoy.</p>
+
+        <div class="tip">Primero escribe el HTML completo, luego sube al style y agrega los estilos uno por uno. Observa la vista previa después de cada cambio.</div>
+
+        <h4>Paso 1 — Estructura con &lt;style&gt; listo</h4>
+        <div class="step-card">
+            <strong>El head con el bloque style vacío</strong>
+            <p>Escribe el esqueleto completo. En el <code>&lt;head&gt;</code> pon el bloque <code>&lt;style&gt;&lt;/style&gt;</code> antes de cerrar. Agrega en el body: <code>&lt;h1&gt;</code> con tu nombre, <code>&lt;h2&gt;</code> "Sobre mí" con un <code>&lt;p&gt;</code>, y <code>&lt;h2&gt;</code> "Mis hobbies" con una <code>&lt;ul&gt;</code>.</p>
+        </div>
+
+        <h4>Paso 2 — Fondo y fuente al body</h4>
+        <div class="step-card">
+            <strong>El selector body es el primero</strong>
+            <p>En el <code>&lt;style&gt;</code> escribe la regla para <code>body</code> con: <code>background-color</code> de tu color favorito (en hex), <code>font-family: sans-serif</code>, <code>color</code> para el texto, y <code>padding: 20px</code>.</p>
+        </div>
+
+        <h4>Paso 3 — Color y alineación al h1</h4>
+        <div class="step-card">
+            <strong>Tu nombre en grande y con color</strong>
+            <p>Agrega la regla para <code>h1</code>: pon <code>color</code> con un tono llamativo, <code>text-align: center</code> y <code>font-size</code> de al menos <code>30px</code>.</p>
+        </div>
+
+        <h4>Paso 4 — Estilo a los párrafos</h4>
+        <div class="step-card">
+            <strong>Los p con su propio estilo</strong>
+            <p>Escribe la regla para <code>p</code>: <code>font-size: 16px</code>, <code>line-height: 1.6</code> y <code>margin-bottom: 12px</code>.</p>
+        </div>
+
+        <h4>Paso 5 — Una clase propia</h4>
+        <div class="step-card">
+            <strong>Crea y usa tu propia clase CSS</strong>
+            <p>Agrega en el body un <code>&lt;p class="resaltado"&gt;</code> con un dato curioso tuyo. En el style define <code>.resaltado</code> con <code>background-color</code>, <code>padding: 10px</code> y <code>font-weight: bold</code>. Comprueba en la vista previa que ese párrafo se ve diferente a los demás.</p>
+        </div>
+
+        <div class="warn">El validador verifica: <code>&lt;style&gt;</code> en el head, <code>background-color</code>, <code>font-family</code>, <code>color</code>, <code>text-align</code> y al menos una clase CSS (<code>.algo</code>).</div>
+    </div>
+</div>
+
+<div class="panel panel-mid">
+    <div class="panel-title">📝 Editor de código — mi_pagina.html</div>
+    <div class="editor-container">
+        <div class="line-numbers" id="line-box">1</div>
+        <div class="editor-area">
+            <textarea id="code-textarea" class="code-input" spellcheck="false"
+                oninput="sincronizarEditor()" onscroll="sincronizarScroll()" onkeydown="manejarTeclado(event)"></textarea>
+            <div id="code-highlighted" class="code-highlight"></div>
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-right">
+    <div class="panel-title">🌐 Vista en tiempo real</div>
+    <iframe id="live-preview"></iframe>
+</div>
+
+</div>
+
+<script>
+const textarea=document.getElementById("code-textarea"),
+      highlight=document.getElementById("code-highlighted"),
+      lineBox=document.getElementById("line-box"),
+      preview=document.getElementById("live-preview"),
+      statusMsg=document.getElementById("status-msg"),
+      progBar=document.getElementById("prog-bar");
+let usbHandle=null;
+
+function cambiarTab(n){
+    [1,2,3].forEach(function(i){
+        document.getElementById("tc"+i).classList.toggle("active",i===n);
+        document.querySelectorAll(".tab-btn")[i-1].classList.toggle("active",i===n);
+    });
+}
+
+function manejarTeclado(e){
+    if(e.key==="Tab"){
+        e.preventDefault();
+        var s=textarea.selectionStart,en=textarea.selectionEnd;
+        textarea.value=textarea.value.substring(0,s)+"    "+textarea.value.substring(en);
+        textarea.selectionStart=textarea.selectionEnd=s+4;
+        sincronizarEditor();
+    }
+    if(e.key===">"){
+        setTimeout(function(){
+            var pos=textarea.selectionStart;
+            var before=textarea.value.substring(0,pos);
+            var m=before.match(/<([a-z][a-z0-9]*)(?:\s[^>]*)?>$/i);
+            if(m){
+                var self=["meta","br","hr","img","input","link","!doctype"];
+                if(!self.includes(m[1].toLowerCase())){
+                    var close="</"+m[1]+">";
+                    textarea.value=textarea.value.substring(0,pos)+close+textarea.value.substring(pos);
+                    textarea.selectionStart=textarea.selectionEnd=pos;
+                    sincronizarEditor();
+                }
+            }
+        },1);
+    }
+}
+
+function sintaxisHTML(t){
+    var s=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    s=s.replace(/(&lt;!--[^]*?--&gt;)/g,"<span style=\"color:#6a9955;font-style:italic\">$1</span>");
+    s=s.replace(/(&lt;!DOCTYPE[^&]*&gt;)/gi,"<span style=\"color:#c586c0;font-weight:bold\">$1</span>");
+    s=s.replace(/(&lt;\/?)(\w[\w-]*)/g,"<span style=\"color:#569cd6\">$1$2</span>");
+    s=s.replace(/(\w[\w-]*)=("[^"]*"|'[^']*')/g,"<span style=\"color:#9cdcfe\">$1</span>=<span style=\"color:#ce9178\">$2</span>");
+    return s;
+}
+
+function sincronizarEditor(){
+    var val=textarea.value;
+    highlight.innerHTML=sintaxisHTML(val);
+    preview.srcdoc=val;
+    lineBox.innerHTML=val.split("\n").map(function(_,i){return i+1;}).join("<br>");
+    actualizarProgreso(val);
+}
+
+function sincronizarScroll(){
+    lineBox.scrollTop=textarea.scrollTop;
+    highlight.scrollTop=textarea.scrollTop;
+    highlight.scrollLeft=textarea.scrollLeft;
+}
+
+function actualizarProgreso(c){
+    var cl=c.toLowerCase();
+    var checks=[
+        cl.includes("<style"),
+        cl.includes("background-color"),
+        cl.includes("font-family"),
+        cl.includes("color:"),
+        cl.includes("text-align"),
+        cl.includes("font-size"),
+        /\.[a-z][\w-]*\s*\{/.test(cl),
+        cl.includes("<h1"),
+        cl.includes("<p"),
+        cl.includes("padding")
+    ];
+    progBar.style.width=(checks.filter(Boolean).length/checks.length*100)+"%";
+}
+
+
+
+// ── MÓDULO SUPABASE ────────────────────────────────────────────────────────
+var SUPA_URL = "https://zwhqdwpxxgztqghhapyj.supabase.co";
+var SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3aHFkd3B4eGd6dHFnaGhhcHlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NzQ0NjgsImV4cCI6MjA5NjI1MDQ2OH0.-bTVDIoo2jFppT5lL_R5QgFNMqUR1HeugROl-vwGYpc";
+var SUPA_HDR = {
+    "Content-Type": "application/json",
+    "apikey": SUPA_KEY,
+    "Authorization": "Bearer " + SUPA_KEY,
+    "Prefer": "return=representation"
+};
+
+var wcaCodigo = localStorage.getItem("wca_codigo");
+var wcaNombre = localStorage.getItem("wca_nombre");
+var wcaEstId  = null;
+
+// Mostrar nombre en status si está logueado
+if (wcaCodigo) {
+    statusMsg.innerText = "✅ " + wcaNombre;
+    statusMsg.style.color = "#4ec9b0";
+    var banner = document.getElementById("banner-online");
+    if (banner) {
+        banner.classList.add("visible");
+        document.getElementById("banner-nombre").innerText = wcaNombre;
+        document.getElementById("banner-codigo").innerText = wcaCodigo;
+    }
+}
+
+// Obtener ID del estudiante — await para garantizar que esté listo
+async function inicializarSesionOnline() {
+    if (!wcaCodigo) return;
+    try {
+        var res  = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + wcaCodigo + "&select=id", {headers: SUPA_HDR});
+        var data = await res.json();
+        if (data.length) {
+            wcaEstId = data[0].id;
+            await cargarCodigoGuardado();
+        }
+    } catch(e) { console.log("Error init:", e); }
+}
+
+async function cargarCodigoGuardado() {
+    if (!wcaEstId) return;
+    try {
+        var res  = await fetch(SUPA_URL + "/rest/v1/progreso?estudiante_id=eq." + wcaEstId + "&sesion_num=eq.6", {headers: SUPA_HDR});
+        var prog = await res.json();
+        if (prog.length && prog[0].codigo_html && prog[0].codigo_html.length > 10) {
+            textarea.value = prog[0].codigo_html;
+            sincronizarEditor();
+            statusMsg.innerText = "☁️ Código cargado — " + wcaNombre;
+            statusMsg.style.color = "#4ec9b0";
+        }
+    } catch(e) { console.log("Error carga:", e); }
+}
+
+async function guardarEnSupabase(htmlCode, completada, xp) {
+    // Si no tenemos ID aún, intentar obtenerlo ahora
+    if (!wcaEstId && wcaCodigo) {
+        try {
+            var res  = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + wcaCodigo + "&select=id", {headers: SUPA_HDR});
+            var data = await res.json();
+            if (data.length) wcaEstId = data[0].id;
+        } catch(e) { return; }
+    }
+    if (!wcaEstId) return;
+
+    try {
+        var resCheck = await fetch(SUPA_URL + "/rest/v1/progreso?estudiante_id=eq." + wcaEstId + "&sesion_num=eq.6", {headers: SUPA_HDR});
+        var existente = await resCheck.json();
+
+        var payload = {
+            estudiante_id: wcaEstId,
+            sesion_num: 6,
+            sesion_nombre: "Intro CSS",
+            codigo_html: htmlCode,
+            completada: completada,
+            xp: xp
+        };
+
+        if (existente.length) {
+            await fetch(SUPA_URL + "/rest/v1/progreso?id=eq." + existente[0].id, {
+                method: "PATCH", headers: SUPA_HDR, body: JSON.stringify(payload)
+            });
+        } else {
+            await fetch(SUPA_URL + "/rest/v1/progreso", {
+                method: "POST", headers: SUPA_HDR, body: JSON.stringify(payload)
+            });
+        }
+        console.log("Guardado en Supabase OK — sesión 6");
+    } catch(e) {
+        console.log("Error Supabase:", e);
+        statusMsg.innerText = "❌ Error al guardar";
+        statusMsg.style.color = "#ef5350";
+    }
+}
+
+async function sincronizarUSB() {
+    if (!wcaCodigo) { alert("Primero entra con tu código."); return; }
+
+    var btn = document.getElementById("btn-sync");
+    if (btn) { btn.classList.add("syncing"); btn.innerHTML = "⏳ Sincronizando..."; }
+
+    try {
+        var folder = await usbHandle.getDirectoryHandle("Sesion_06_IntroCSS", {create: false});
+        var fileHandle = null;
+        try { fileHandle = await folder.getFileHandle("mi_pagina.html"); }
+        catch(e) {
+            try { fileHandle = await folder.getFileHandle("index.html"); }
+            catch(e2) {
+                try { fileHandle = await folder.getFileHandle("portafolio.html"); }
+                catch(e3) { throw new Error("Archivo no encontrado"); }
+            }
+        }
+        var file = await fileHandle.getFile();
+        var html = await file.text();
+        var comp = html.length > 200 && html.toLowerCase().includes("<html");
+
+        if (!wcaEstId && wcaCodigo) {
+            var res  = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + wcaCodigo + "&select=id", {headers: SUPA_HDR});
+            var data = await res.json();
+            if (data.length) wcaEstId = data[0].id;
+        }
+
+        await guardarEnSupabase(html, comp, comp ? 100 : 0);
+
+        if (btn) { btn.classList.remove("syncing"); btn.innerHTML = "🔄 Sincronizar USB"; }
+        var okMsg = document.getElementById("sync-ok");
+        if (okMsg) { okMsg.style.display = "inline"; setTimeout(function(){ okMsg.style.display = "none"; }, 3000); }
+        statusMsg.innerText = "☁️ Sincronizado con la nube";
+        statusMsg.style.color = "#4ec9b0";
+    } catch(e) {
+        if (btn) { btn.classList.remove("syncing"); btn.innerHTML = "🔄 Sincronizar USB"; }
+        alert("No se encontró el archivo en la USB. Guarda primero el reto.");
+    }
+}
+
+// Inicializar al cargar la página
+inicializarSesionOnline();
+
+
+async function conectarUSB(){
+    try{
+        usbHandle=await window.showDirectoryPicker({mode:"readwrite"});
+        statusMsg.innerText="✅ USB conectada";
+        statusMsg.style.color="#4caf50";
+        document.getElementById("btn-usb").style.display="none";
+    }catch(e){
+        statusMsg.innerText="❌ Acceso denegado";
+        statusMsg.style.color="#ef5350";
+    }
+}
+
+
+async function guardarProgresoLocal(){
+    var htmlCode = textarea.value;
+    var c = htmlCode.toLowerCase();
+
+    // ── Validación específica de la sesión 6 ─────────────────────────
+    
+        var tieneStyle=c.includes("<style");
+        var tieneBg=c.includes("background-color");
+        var tieneFuente=c.includes("font-family");
+        var tieneColor=c.includes("color:");
+        var tieneClase=/\.[a-z][\w-]*\s*\{/.test(c);
+        var ok=tieneStyle&&tieneBg&&tieneFuente&&tieneColor&&tieneClase;
+        var f=[];
+        if(!tieneStyle)  f.push("falta bloque style");
+        if(!tieneBg)     f.push("falta background-color");
+        if(!tieneFuente) f.push("falta font-family");
+        if(!tieneColor)  f.push("falta propiedad color");
+        if(!tieneClase)  f.push("falta clase CSS propia");
+
+    // ── Guardar en Supabase si hay sesión online ──────────────────────────
+    if (wcaCodigo) {
+        await guardarEnSupabase(htmlCode, ok, ok ? 100 : 0);
+        if (ok) {
+            statusMsg.innerText = "🏆 ¡Reto aprobado! +100 XP";
+            statusMsg.style.color = "#4ec9b0";
+            progBar.style.width = "100%";
+            progBar.style.background = "#4ec9b0";
+            if (f.length === 0) alert("Página estilizada!\n\nstyle, background-color, font-family, color, clase CSS");
+        } else {
+            statusMsg.innerText = "☁️ Guardado en la nube (incompleto)";
+            statusMsg.style.color = "#ffb300";
+            if (f.length > 0) alert("Guardado en la nube.\n\nTodavía falta:\n• " + f.join("\n• "));
+        }
+    }
+
+    // ── Guardar también en USB si está vinculada ──────────────────────────
+    if (usbHandle) {
+        try {
+            var folder = await usbHandle.getDirectoryHandle("Sesion_06_IntroCSS", {create:true});
+            var file   = await folder.getFileHandle("mi_pagina.html", {create:true});
+            var writer = await file.createWritable();
+            await writer.write(htmlCode);
+            await writer.close();
+            if (!wcaCodigo) {
+                statusMsg.innerText = ok ? "💾 ¡Guardado en USB!" : "📂 Guardado (incompleto)";
+                statusMsg.style.color = ok ? "#4ec9b0" : "#ffb300";
+            }
+        } catch(err) { console.log("Error USB:", err); }
+    }
+
+    if (!wcaCodigo && !usbHandle) {
+        statusMsg.innerText = "❌ Error al guardar";
+        statusMsg.style.color = "#ef5350";
+        alert("⚠️ Entra con tu código en htmlacademia.netlify.app primero.");
+    }
+}
+>

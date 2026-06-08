@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCraft Academy — Mi progreso</title>
+    <style>
+        :root { --bg:#0f0f1a; --card:#1a1a2e; --border:#2a2a4a; --blue:#007acc; --green:#4ec9b0; --orange:#ffb300; --text:#e0e0e0; --muted:#555; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:"Segoe UI",sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+        header { background:#111125; border-bottom:2px solid var(--blue); padding:12px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .logo h1 { font-size:15px; color:#fff; }
+        .logo p  { font-size:11px; color:var(--muted); }
+        .hdr-right { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+        .btn { border:none; padding:8px 14px; border-radius:5px; cursor:pointer; font-weight:700; font-size:12px; text-decoration:none; display:inline-block; transition:.15s; }
+        .btn-gray  { background:#2a2a2a; color:#aaa; border:1px solid #444; }
+        .btn-gray:hover { background:#333; color:#fff; }
+        .btn-blue  { background:var(--blue); color:#fff; }
+        .btn-blue:hover { background:#005fa3; }
+        .btn-green { background:#1a3a1a; color:var(--green); border:1px solid #2a5a2a; }
+        .btn-green:hover { background:#2a4a2a; }
+        .btn-doc   { background:#2a1a3a; color:#c586c0; border:1px solid #4a2a6a; }
+        .btn-doc:hover { background:#3a2a4a; }
+
+        main { flex:1; padding:20px 16px; max-width:920px; margin:0 auto; width:100%; }
+
+        /* PERFIL */
+        .perfil { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 24px; display:flex; gap:16px; align-items:center; margin-bottom:16px; flex-wrap:wrap; }
+        .perfil-avatar { font-size:44px; }
+        .perfil-info { flex:1; }
+        .perfil-info h2 { font-size:20px; color:#fff; margin-bottom:4px; }
+        .perfil-info p  { font-size:13px; color:var(--muted); margin-bottom:10px; }
+        .pills { display:flex; gap:8px; flex-wrap:wrap; }
+        .pill-verde  { background:#0a1a0a; border:1px solid var(--green); border-radius:20px; padding:5px 14px; font-family:monospace; font-size:13px; color:var(--green); font-weight:700; letter-spacing:1px; }
+        .pill-orange { background:#1a1a0a; border:1px solid var(--orange); border-radius:20px; padding:5px 14px; font-size:13px; color:var(--orange); font-weight:700; }
+
+        /* USB PANEL */
+        .usb-panel { background:#111125; border:1px dashed #2a2a4a; border-radius:8px; padding:12px 18px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+        .usb-panel .usb-info p { font-size:12px; color:var(--muted); margin-top:2px; }
+        .usb-panel .usb-status { font-size:13px; font-weight:700; color:var(--orange); }
+        #usb-msg-ok { color:var(--green); font-size:12px; display:none; }
+
+        /* PROGRESO */
+        .progreso-wrap { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:16px; }
+        .progreso-wrap .lbl { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:8px; }
+        .barra { height:8px; background:#111125; border-radius:4px; overflow:hidden; }
+        .barra-fill { height:100%; background:linear-gradient(90deg,var(--blue),var(--green)); border-radius:4px; transition:width .6s; }
+
+        /* GRID SESIONES */
+        .sesiones-titulo { font-size:13px; color:#fff; font-weight:700; margin-bottom:10px; }
+        .sesiones-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+        .ses-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 12px; text-align:center; text-decoration:none; color:var(--text); transition:.2s; position:relative; overflow:hidden; }
+        .ses-card:hover { transform:translateY(-3px); box-shadow:0 6px 20px rgba(0,0,0,.3); border-color:var(--blue); }
+        .ses-card.completada { border-color:var(--green); }
+        .ses-card.completada::after { content:"✓"; position:absolute; top:6px; right:10px; color:var(--green); font-weight:900; font-size:13px; }
+        .ses-icono { font-size:20px; margin-bottom:4px; }
+        .ses-num { font-size:10px; color:var(--muted); }
+        .ses-nom { font-size:11px; font-weight:700; color:#fff; margin:3px 0; }
+        .ses-xp  { font-size:10px; color:var(--orange); }
+        .ses-cal { font-size:10px; color:var(--green); margin-top:2px; }
+        .ses-comentario { font-size:9px; color:#666; margin-top:3px; }
+
+        .nota { background:#1a1a0a; border:1px solid #3a3a1a; border-radius:8px; padding:12px 16px; font-size:12px; color:#888; margin-top:14px; line-height:1.8; }
+        footer { text-align:center; padding:14px; font-size:11px; color:var(--muted); border-top:1px solid var(--border); margin-top:auto; }
+        .spinner { display:inline-block; width:14px; height:14px; border:2px solid #fff3; border-top-color:#fff; border-radius:50%; animation:spin .6s linear infinite; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">
+        <h1>💻 WebCraft Academy</h1>
+        <p>I.E. San Francisco de Asís · Apartadó</p>
+    </div>
+    <div class="hdr-right">
+        <a class="btn btn-doc" href="panel_docente.html">🔐 Panel Docente</a>
+        <button class="btn btn-gray" onclick="cerrarSesion()">← Salir</button>
+    </div>
+</header>
+
+<main>
+    <!-- PERFIL -->
+    <div class="perfil">
+        <div class="perfil-avatar">🎓</div>
+        <div class="perfil-info">
+            <h2 id="p-nombre">Cargando...</h2>
+            <p id="p-grupo"></p>
+            <div class="pills">
+                <span class="pill-verde" id="p-codigo">—</span>
+                <span class="pill-orange" id="p-xp">0 XP</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- USB PANEL -->
+    <div class="usb-panel">
+        <div class="usb-info">
+            <span class="usb-status" id="usb-status-txt">📁 USB no vinculada</span>
+            <p>Vincula tu memoria para sincronizar tu trabajo offline con la nube</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <span id="usb-msg-ok">✅ Sincronizado</span>
+            <button id="btn-usb-bienvenida" class="btn btn-green" onclick="vincularUSB()">📁 Vincular USB</button>
+            <button id="btn-sync-all" class="btn btn-blue" onclick="sincronizarTodo()" style="display:none;">☁️ Sincronizar todo</button>
+        </div>
+    </div>
+
+    <!-- BARRA PROGRESO -->
+    <div class="progreso-wrap">
+        <div class="lbl">
+            <span>Progreso del curso</span>
+            <span id="p-pct">0 / 10 sesiones</span>
+        </div>
+        <div class="barra"><div class="barra-fill" id="barra-fill" style="width:0%"></div></div>
+    </div>
+
+    <!-- SESIONES -->
+    <p class="sesiones-titulo">Sesiones del curso — haz clic para entrar</p>
+    <div class="sesiones-grid" id="sesiones-grid">
+        <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--muted);">
+            <span class="spinner"></span> Cargando progreso...
+        </div>
+    </div>
+
+    <div class="nota">
+        📌 Tu código es <strong id="nota-codigo" style="color:var(--green);font-family:monospace;">—</strong> — anótalo en tu cuaderno.<br>
+        🔄 Si trabajaste con la USB, vincúlala arriba y haz clic en <strong>Sincronizar todo</strong> para subir tu trabajo a la nube.<br>
+        👨‍🏫 El docente puede ver tu trabajo y dejarte comentarios y notas.
+    </div>
+</main>
+
+<footer>WebCraft Academy · Tecnología e Informática · 2025</footer>
+
+<script>
+const SUPA_URL = "https://zwhqdwpxxgztqghhapyj.supabase.co";
+const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3aHFkd3B4eGd6dHFnaGhhcHlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NzQ0NjgsImV4cCI6MjA5NjI1MDQ2OH0.-bTVDIoo2jFppT5lL_R5QgFNMqUR1HeugROl-vwGYpc";
+const hdrs = {
+    "Content-Type":"application/json",
+    "apikey": SUPA_KEY,
+    "Authorization": "Bearer " + SUPA_KEY,
+    "Prefer": "return=representation"
+};
+
+var codigo = localStorage.getItem("wca_codigo");
+var nombre = localStorage.getItem("wca_nombre");
+var grupo  = localStorage.getItem("wca_grupo");
+var usbHandle = null;
+var wcaEstId  = null;
+
+if (!codigo) { window.location.href = "index.html"; }
+
+document.getElementById("p-nombre").innerText    = nombre || "—";
+document.getElementById("p-grupo").innerText     = "Grupo " + (grupo || "—");
+document.getElementById("p-codigo").innerText    = codigo || "—";
+document.getElementById("nota-codigo").innerText = codigo || "—";
+
+var SESIONES = [
+    {num:1,  nom:"Estructura base",  icono:"🌐", archivo:"s01v2_estructura_base.html", carpeta:"Sesion_01_EstructuraBase"},
+    {num:2,  nom:"Listas y enlaces", icono:"📋", archivo:"s02v2_listas_enlaces.html",  carpeta:"Sesion_02_Listas"},
+    {num:3,  nom:"Imágenes",         icono:"🖼️", archivo:"s03v2_imagenes.html",        carpeta:"Sesion_03_Imagenes"},
+    {num:4,  nom:"Tipos de enlaces", icono:"🔗", archivo:"s04v2_tipos_enlaces.html",   carpeta:"Sesion_04_Imagenes"},
+    {num:5,  nom:"Tablas",           icono:"📊", archivo:"s05v2_tablas.html",          carpeta:"Sesion_05_Tablas"},
+    {num:6,  nom:"Intro CSS",        icono:"🎨", archivo:"s06v2_intro_css.html",       carpeta:"Sesion_06_IntroCSS"},
+    {num:7,  nom:"Modelo de caja",   icono:"📦", archivo:"s07v2_modelo_caja.html",     carpeta:"Sesion_07_ModeloCaja"},
+    {num:8,  nom:"Formularios",      icono:"📝", archivo:"s08v2_formularios.html",     carpeta:"Sesion_08_Formularios"},
+    {num:9,  nom:"Animaciones",      icono:"✨", archivo:"s09v2_animaciones.html",     carpeta:"Sesion_09_Animaciones"},
+    {num:10, nom:"Responsive",       icono:"📱", archivo:"s10v2_responsive_final.html",carpeta:"Sesion_10_ProyectoFinal"},
+];
+
+// ── Cargar progreso desde Supabase ────────────────────────────────────────
+async function cargarProgreso() {
+    var resEst = await fetch(SUPA_URL + "/rest/v1/estudiantes?codigo=eq." + codigo + "&select=id", {headers: hdrs});
+    var dataEst = await resEst.json();
+    if (!dataEst.length) return;
+    wcaEstId = dataEst[0].id;
+
+    var resProg = await fetch(SUPA_URL + "/rest/v1/progreso?estudiante_id=eq." + wcaEstId, {headers: hdrs});
+    var prog = await resProg.json();
+
+    var progMap = {};
+    prog.forEach(function(p){ progMap[p.sesion_num] = p; });
+
+    var completadas = prog.filter(function(p){ return p.completada; }).length;
+    var xpTotal     = prog.reduce(function(a,p){ return a + (p.xp || 0); }, 0);
+
+    document.getElementById("p-xp").innerText        = xpTotal + " XP";
+    document.getElementById("p-pct").innerText       = completadas + " / 10 sesiones";
+    document.getElementById("barra-fill").style.width = (completadas / 10 * 100) + "%";
+
+    var grid = document.getElementById("sesiones-grid");
+    grid.innerHTML = "";
+    SESIONES.forEach(function(s) {
+        var p    = progMap[s.num];
+        var comp = p && p.completada;
+        var xp   = p ? (p.xp || 0) : 0;
+        var cal  = p && p.calificacion ? parseFloat(p.calificacion).toFixed(1) : null;
+        var com  = p && p.comentario_docente;
+
+        var a = document.createElement("a");
+        a.className = "ses-card" + (comp ? " completada" : "");
+        a.href = s.archivo;
+        a.innerHTML =
+            "<div class='ses-icono'>" + s.icono + "</div>" +
+            "<div class='ses-num'>Sesión " + s.num + "</div>" +
+            "<div class='ses-nom'>" + s.nom + "</div>" +
+            "<div class='ses-xp'>" + (xp > 0 ? xp + " XP" : "Sin iniciar") + "</div>" +
+            (cal ? "<div class='ses-cal'>Nota: " + cal + "</div>" : "") +
+            (com ? "<div class='ses-comentario'>💬 Tienes un comentario</div>" : "");
+        grid.appendChild(a);
+    });
+}
+
+// ── USB ───────────────────────────────────────────────────────────────────
+async function vincularUSB() {
+    try {
+        usbHandle = await window.showDirectoryPicker({mode: "readwrite"});
+        document.getElementById("usb-status-txt").innerText = "✅ USB vinculada";
+        document.getElementById("usb-status-txt").style.color = "#4ec9b0";
+        document.getElementById("btn-usb-bienvenida").style.display = "none";
+        document.getElementById("btn-sync-all").style.display = "inline-block";
+    } catch(e) {
+        document.getElementById("usb-status-txt").innerText = "❌ No se pudo acceder a la USB";
+        document.getElementById("usb-status-txt").style.color = "#ef5350";
+    }
+}
+
+async function sincronizarTodo() {
+    if (!usbHandle || !wcaEstId) return;
+    var btn = document.getElementById("btn-sync-all");
+    btn.innerText = "⏳ Sincronizando...";
+    btn.disabled  = true;
+
+    var subidos = 0;
+    for (var i = 0; i < SESIONES.length; i++) {
+        var s = SESIONES[i];
+        try {
+            var folder = await usbHandle.getDirectoryHandle(s.carpeta, {create: false});
+            // Intentar leer el archivo (mi_pagina.html o index.html)
+            var fileHandle = null;
+            try { fileHandle = await folder.getFileHandle("mi_pagina.html"); }
+            catch(e) {
+                try { fileHandle = await folder.getFileHandle("index.html"); }
+                catch(e2) {
+                    try { fileHandle = await folder.getFileHandle("portafolio.html"); }
+                    catch(e3) { continue; }
+                }
+            }
+            var file    = await fileHandle.getFile();
+            var html    = await file.text();
+            var comp    = html.length > 200;
+
+            // Guardar en Supabase
+            var resCheck = await fetch(SUPA_URL + "/rest/v1/progreso?estudiante_id=eq." + wcaEstId + "&sesion_num=eq." + s.num, {headers: hdrs});
+            var existente = await resCheck.json();
+            var payload = {
+                estudiante_id: wcaEstId,
+                sesion_num: s.num,
+                sesion_nombre: s.nom,
+                codigo_html: html,
+                completada: comp,
+                xp: comp ? 100 : 0
+            };
+            if (existente.length) {
+                await fetch(SUPA_URL + "/rest/v1/progreso?id=eq." + existente[0].id, {method:"PATCH", headers:hdrs, body:JSON.stringify(payload)});
+            } else {
+                await fetch(SUPA_URL + "/rest/v1/progreso", {method:"POST", headers:hdrs, body:JSON.stringify(payload)});
+            }
+            subidos++;
+        } catch(e) { /* carpeta no existe, saltar */ }
+    }
+
+    btn.innerText = "☁️ Sincronizar todo";
+    btn.disabled  = false;
+    var okMsg = document.getElementById("usb-msg-ok");
+    okMsg.innerText = "✅ " + subidos + " sesión(es) sincronizadas";
+    okMsg.style.display = "inline";
+    setTimeout(function(){ okMsg.style.display = "none"; }, 4000);
+
+    // Recargar progreso
+    cargarProgreso();
+}
+
+function cerrarSesion() {
+    localStorage.removeItem("wca_codigo");
+    localStorage.removeItem("wca_nombre");
+    localStorage.removeItem("wca_grupo");
+    window.location.href = "index.html";
+}
+
+cargarProgreso();
+</script>
+</body>
+</html>
